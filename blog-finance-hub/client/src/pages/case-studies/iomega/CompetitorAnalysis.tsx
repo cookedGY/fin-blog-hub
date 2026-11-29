@@ -95,9 +95,9 @@ export default function CompetitorAnalysis() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {directCompetitors.map((competitor, index) => (
-                <Badge key={index} variant="outline" className="justify-start text-xs py-1">
+                <Badge key={index} variant="outline" className="min-w-0 max-w-full justify-start whitespace-normal py-1 text-xs">
                   {competitor}
                 </Badge>
               ))}

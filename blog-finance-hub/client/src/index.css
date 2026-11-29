@@ -2895,7 +2895,7 @@
   .editorial-sidebar-inner, .editorial-header-wrap, .portfolio-intro-card,
   .experience-card, .speaking-hero-card, .speaking-content-card, .route-loading-card,
   .about-card, .footer,
-  [data-slot="card"]) {
+  [data-slot="card"]):not(:where(.iomega-report *)) {
   background: linear-gradient(135deg, rgba(28, 47, 42, 0.96), rgba(34, 29, 40, 0.96));
   color: var(--text-main);
   border-color: var(--border-subtle);
