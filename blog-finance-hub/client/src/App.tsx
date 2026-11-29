@@ -22,6 +22,16 @@ import LLMEvaluation from "./pages/projects/LLMEvaluation";
 import RiskTracker from "./pages/projects/RiskTracker";
 import WorkflowObservability from "./pages/projects/WorkflowObservability";
 const Studio = lazy(() => import("./pages/Studio"));
+const Iomega = lazy(() => import("./pages/case-studies/iomega/Iomega"));
+
+function IomegaRoute() {
+  return (
+    <Suspense fallback={<p role="status" className="container py-12">Loading Iomega analysis…</p>}>
+      <Iomega />
+    </Suspense>
+  );
+}
+
 function StudioRoute() {
   return <Suspense fallback={<p role="status" className="container py-12">Loading Studio…</p>}><Studio /></Suspense>;
 }
@@ -32,6 +42,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/studio/:mode/published/:id" component={StudioRoute} />
       <Route path="/studio" component={StudioRoute} />
+      <Route path="/case-studies/iomega" nest component={IomegaRoute} />
       <Route path="/projects" component={Projects} />
       <Route path="/portfolio" component={Portfolio} />
       <Route path="/speaking" component={Speaking} />

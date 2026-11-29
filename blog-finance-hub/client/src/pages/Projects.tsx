@@ -53,7 +53,7 @@ export default function Projects() {
                   historical performance and projected cash flows.
                 </p>
                 <div className="flex gap-4">
-                  <a href="https://iomegafin.click/" target="_blank" rel="noopener noreferrer" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
+                  <a href="/case-studies/iomega" target="_blank" rel="noopener noreferrer" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
                     <ExternalLink size={16} /> View Analysis
                   </a>
                 </div>

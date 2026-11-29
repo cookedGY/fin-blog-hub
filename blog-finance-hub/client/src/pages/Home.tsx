@@ -198,7 +198,7 @@ export default function Home() {
             </a>
 
             {/* IOMEGA Case Study */}
-            <a href="https://iomegafin-usztjjag.manus.space/" target="_blank" rel="noopener noreferrer" className="card hover:shadow-lg transition-shadow">
+            <a href="/case-studies/iomega" target="_blank" rel="noopener noreferrer" className="card hover:shadow-lg transition-shadow">
               <div className="card-pill">Case Study</div>
               <div className="text-3xl mb-3">💾</div>
               <h3>IOMEGA Case Study</h3>

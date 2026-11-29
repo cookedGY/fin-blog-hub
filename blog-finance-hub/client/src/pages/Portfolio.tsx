@@ -18,7 +18,7 @@ const financeWork = [
     title: "IOMEGA Case Study",
     subtitle: "Business Strategy & Financial Performance",
     description: "An examination of IOMEGA's business strategy, financial metrics, and competitive positioning in the storage technology market.",
-    href: "https://iomegafin-usztjjag.manus.space/",
+    href: "/case-studies/iomega",
     emoji: "💾",
     skills: ["Historical data", "Financial metrics", "Competitive analysis"],
     recruiterNote: "Highlights my ability to work with older source material, rebuild context, and analyze a company beyond surface-level numbers.",
