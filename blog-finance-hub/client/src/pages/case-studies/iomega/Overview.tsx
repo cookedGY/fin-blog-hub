@@ -29,6 +29,17 @@ export default function Overview() {
         <p className="text-sm opacity-75">Complete 13-year dataset from SEC 10-K filings</p>
       </div>
 
+      <section aria-labelledby="iomega-summary" className="max-w-3xl space-y-2">
+        <h2 id="iomega-summary" className="text-2xl font-semibold">From Zip drive boom to acquisition</h2>
+        <p>
+          Iomega made removable storage mainstream with the Zip drive. As cheaper
+          and more convenient alternatives took hold, its sales fell. This case
+          study uses Iomega’s 1995–2007 financial filings to examine how inventory,
+          liquidity, and R&D spending shaped its response to the changing storage
+          market before EMC acquired it in 2008.
+        </p>
+      </section>
+
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
@@ -74,12 +85,12 @@ export default function Overview() {
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
               <Building2 className="h-4 w-4 text-destructive" />
-              Acquisition
+              Announced deal value
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">$213M</div>
-            <p className="text-xs text-muted-foreground mt-1">EMC Corp (2008)</p>
+            <p className="text-xs text-muted-foreground mt-1">EMC cash offer (2008)</p>
           </CardContent>
         </Card>
       </div>
@@ -139,7 +150,7 @@ export default function Overview() {
 
           <div className="mt-4 p-4 bg-white rounded-lg border border-blue-200">
             <p className="text-sm text-blue-900 font-medium">
-              <strong>Central Thesis:</strong> Iomega's failure resulted from a compounding death spiral where operational failures (inventory bloat) → financial constraints (liquidity pressure) → strategic failures (R&D cuts) → competitive obsolescence → acquisition at distressed valuation ($213M vs. peers' $5B+ valuations).
+              <strong>Central Thesis:</strong> Iomega's failure resulted from a compounding death spiral where operational failures (inventory bloat) → financial constraints (liquidity pressure) → strategic failures (R&D cuts) → competitive obsolescence → acquisition at an announced deal value of approximately $213 million.
             </p>
           </div>
         </CardContent>

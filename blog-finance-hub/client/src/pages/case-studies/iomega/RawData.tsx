@@ -56,7 +56,7 @@ export default function RawData() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold mb-2">Raw Financial Data</h1>
           <p className="text-muted-foreground">
@@ -68,6 +68,47 @@ export default function RawData() {
           Download CSV
         </Button>
       </div>
+
+      <section aria-labelledby="emc-acquisition">
+        <Card>
+          <CardHeader>
+            <h2 id="emc-acquisition" className="text-xl font-semibold">2008 EMC acquisition</h2>
+            <CardDescription>Transaction terms from SEC filings</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <table className="w-full text-left text-sm">
+              <tbody>
+                <tr className="border-b">
+                  <th scope="row" className="py-2 pr-4 font-medium">Agreement announced</th>
+                  <td>April 8, 2008</td>
+                </tr>
+                <tr className="border-b">
+                  <th scope="row" className="py-2 pr-4 font-medium">Cash offer</th>
+                  <td>$3.85 per share</td>
+                </tr>
+                <tr className="border-b">
+                  <th scope="row" className="py-2 pr-4 font-medium">Announced deal value</th>
+                  <td>Approximately $213 million</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-2 pr-4 font-medium">Merger closed</th>
+                  <td>June 9, 2008</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="text-sm text-muted-foreground">
+              EMC’s annual report groups purchase accounting across its 2008 acquisitions.
+              Iomega’s March 2008 quarterly filing provides standalone pre-merger financial statements.
+            </p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm underline underline-offset-4">
+              <li><a href="https://www.sec.gov/Archives/edgar/data/790070/000110465908023274/a08-10325_1ex99d1.htm">Joint announcement</a></li>
+              <li><a href="https://www.sec.gov/Archives/edgar/data/352789/000110465908038986/a08-16327_18k.htm">Closing 8-K</a></li>
+              <li><a href="https://www.sec.gov/Archives/edgar/data/352789/000035278908000047/q1200810q.htm">Iomega Q1 2008 10-Q</a></li>
+              <li><a href="https://www.sec.gov/Archives/edgar/data/790070/000104746909002025/a2190121z10-k.htm">EMC 2008 10-K</a></li>
+            </ul>
+          </CardContent>
+        </Card>
+      </section>
 
       {/* Data Source Info */}
       <Card>
@@ -137,8 +178,8 @@ export default function RawData() {
                   <tr
                     key={data.year}
                     className={`border-b hover:bg-muted/30 transition-colors ${
-                      data.year === 1997 ? 'bg-green-50 dark:bg-green-950/20' :
-                      data.year === 2007 ? 'bg-blue-50 dark:bg-blue-950/20' : ''
+                      data.year === 1997 ? 'bg-green-50' :
+                      data.year === 2007 ? 'bg-blue-50' : ''
                     }`}
                   >
                     <td className="py-3 px-4 font-bold">{data.year}</td>
@@ -163,11 +204,11 @@ export default function RawData() {
           </div>
           <div className="mt-4 flex items-center gap-4 text-xs text-muted-foreground">
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-green-100 dark:bg-green-950/20 border"></div>
+              <div className="w-4 h-4 bg-green-100 border"></div>
               <span>1997 - Peak Year</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-blue-100 dark:bg-blue-950/20 border"></div>
+              <div className="w-4 h-4 bg-blue-100 border"></div>
               <span>2007 - Final Year</span>
             </div>
           </div>

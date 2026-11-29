@@ -9,6 +9,7 @@ import Overview from "./Overview";
 import RawData from "./RawData";
 import RDComparison from "./RDComparison";
 import SurvivalAnalysis from "./SurvivalAnalysis";
+import "./iomega.css";
 
 const sections = [
   { path: "/", label: "Overview", component: Overview },
@@ -27,7 +28,7 @@ export default function Iomega() {
   const Section = activeSection?.component;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="iomega-report min-h-screen">
       <Helmet>
         <title>{activeSection ? `${activeSection.label} | Iomega Financial Analysis | DeCodes Life` : "Page Not Found | Iomega Financial Analysis"}</title>
         <meta name="description" content="Iomega Corporation financial analysis, 1995–2007, covering liquidity, leverage, R&D investment, and competitors." />
