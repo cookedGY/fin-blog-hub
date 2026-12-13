@@ -58,13 +58,11 @@ export default function Home() {
         <section className="hero">
         <div className="hero-inner container">
           <div className="hero-text">
-            <p className="hero-tag">Risk • Technology • Business • Culture • Curiosity</p>
+            <p className="hero-tag">Finance • Technology • Public Policy • Culture • Curiosity</p>
             <h1>Making sense of risk, systems, and everyday life.</h1>
             <p className="hero-subtitle">Hi, I'm De — asking questions, connecting ideas, and sharing what I notice.</p>
             <p className="hero-sub">
-              Brooklyn-based and Guyanese-rooted, I’m interested in how people and organizations
-              identify risk and make decisions across business, finance, cybersecurity, and IT.
-              Here, I connect that curiosity with culture, personal growth, and the technical skills I’m building.
+              Exploring the intersection of finance, technology, public policy, and the human consequences of institutional decisions.
             </p>
             <div className="hero-actions">
               <a href="#latest" className="btn btn-primary">Read the latest</a>
