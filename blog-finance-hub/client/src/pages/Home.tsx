@@ -95,6 +95,7 @@ export default function Home() {
           <p className="learning-kicker">Sankofa · Public policy</p>
           <h2 id="sankofa-title">A question I brought back from City Hall</h2>
           <p>Sankofa is an Akan idea often translated as “go back and get it.” For me, it’s a question I first asked around City Hall and found myself asking again while working in AI. When a decision changes someone’s day-to-day life, how early do they get a say?</p>
+          <Link className="btn btn-primary mt-5" href="/sankofa">Explore the Sankofa collection →</Link>
           <nav aria-label="Read my policy essays">
             <Link href="/post/safety-nets-middle-class">Why I argued for safety nets →</Link>
             <Link href="/post/the-great-tech-deinvestment">The Great Tech Deinvestment →</Link>

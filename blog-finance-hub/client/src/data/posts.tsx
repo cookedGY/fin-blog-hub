@@ -48,7 +48,7 @@ export const POSTS: Record<string, Post> = {
         <p>I’d like to go back and read some of the proposals I paid very little attention to three years ago. I’d like to hear from the people responsible for putting those recommendations into practice, especially about what they’ve had to put off and what they wish someone had asked them before a decision was made.</p>
         <p>And the next time I’m helping introduce a new tool at work, I want to know early on who’ll be looking after it, what else is already on their plate, and where any of us can go if we’re worried about how it’s being used.</p>
         <p>I still want to know where we’re going to get all that electricity. I just wish I’d been as curious about the people keeping the lights on.</p>
-        <h2>Sources</h2>
+        <h2 id="essay-sources">Sources</h2>
         <ul>
           <li>National Institute of Standards and Technology, <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence Risk Management Framework (AI RMF 1.0)</a>, January 2023, GOVERN 2.1.</li>
         </ul>
@@ -87,7 +87,7 @@ export const POSTS: Record<string, Post> = {
         <p>It makes me sad to think about someone who spent the year helping an institution run more efficiently going home in December wondering how to make up the difference in their paycheck. I worry about what that experience does to their trust in the institution, too.</p>
         <p>I still want to work in technology. I’m also beginning to understand why I feel such a pull to return to public policy.</p>
         <p>Those twenty hours a week sound very different to me now. I’d like to know what the people who saved them would do with that time if the decision were theirs. And I’d like to be part of making sure they get asked while the decision is still open.</p>
-        <h2>Sources</h2>
+        <h2 id="essay-sources">Sources</h2>
         <ul>
           <li><a href="https://opensource.org/ai/open-source-ai-definition" target="_blank" rel="noopener noreferrer">Open Source Initiative, The Open Source AI Definition</a></li>
           <li><a href="https://iomegafin-usztjjag.manus.space/" target="_blank" rel="noopener noreferrer">Iomega Corporation financial analysis, 1995–2007</a></li>

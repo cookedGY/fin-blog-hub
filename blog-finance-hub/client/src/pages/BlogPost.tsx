@@ -1,3 +1,4 @@
+import { essays } from "./SankofaCollection";
 import { categoryLabel } from "@/lib/categoryLabel";
 import { useEffect, useMemo, useState } from "react";
 import { useRoute, Link } from "wouter";
@@ -49,11 +50,45 @@ function CitePost({ post, url }: { post: Post; url: string }) {
   );
 }
 
+function EssayReader({ index }: { index: number }) {
+  const [percent, setPercent] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const end = document.getElementById("essay-sources");
+      if (!end) return;
+      const distance = end.getBoundingClientRect().top + window.scrollY - window.innerHeight;
+      setPercent(Math.min(100, Math.max(0, Math.round(window.scrollY * 100 / Math.max(distance, 1)))));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [index]);
+  return (
+    <>
+      <div className="essay-progress" aria-hidden="true" style={{ width: `${percent}%` }} />
+      <nav className="essay-reader" aria-label="Reading controls">
+        <span>{percent}%</span>
+        <a href="#essay-sources">Sources ↓</a>
+        <Link href={`/post/${essays[1 - index].slug}`}>
+          {index === 0 ? "Next essay →" : "← First essay"}
+        </Link>
+      </nav>
+    </>
+  );
+}
+
 export default function BlogPost() {
   const [match, params] = useRoute("/post/:slug");
   const slug = params?.slug;
   const post = slug ? POSTS[slug] : null;
 
+  const essayIndex = essays.findIndex(essay => essay.slug === slug);
+  const essay = essays[essayIndex];
+  const companion = essays[1 - essayIndex];
   const canonicalUrl = post ? `https://decodes.space/post/${post.slug}` : "";
 
   // Preserve section links when opening an article directly or reloading it.
@@ -116,13 +151,17 @@ export default function BlogPost() {
     <div className="min-h-screen flex flex-col">
       <Header />
 
+      {essay && <EssayReader index={essayIndex} />}
       <main className="editorial-main">
+        <div className={essay ? "sunlit-sheet sunlit-essay" : undefined}>
 
         {/* ── EDITORIAL HEADER ── */}
         <div className="editorial-header-wrap">
           <div className="editorial-header container">
             <div className="editorial-header-meta">
-              <Link href="/" className="editorial-back">← All Posts</Link>
+              <Link href={essay ? "/sankofa" : "/"} className="editorial-back">
+                {essay ? "← Collection" : "← All Posts"}
+              </Link>
               <span className="editorial-meta-sep">·</span>
               <span className="editorial-category">{categoryLabel(post.tag)}</span>
               <span className="editorial-meta-sep">·</span>
@@ -138,7 +177,13 @@ export default function BlogPost() {
             {post.description && (
               <p className="editorial-subtitle">{post.description}</p>
             )}
-            <CitePost key={post.slug} post={post} url={canonicalUrl} />
+            <div className={essay ? "essay-tools" : undefined}>
+              <CitePost key={post.slug} post={post} url={canonicalUrl} />
+              {essay && <>
+                <a href="#essay-share">Share</a>
+                <a href="#essay-sources">Sources ↓</a>
+              </>}
+            </div>
           </div>
         </div>
 
@@ -148,6 +193,7 @@ export default function BlogPost() {
 
             {/* Main content column */}
             <article className="editorial-article">
+              {essay && <blockquote className="mobile-excerpt">“{essay.quote}”</blockquote>}
               {post.thumbnail && (
                 <div className="editorial-hero-img">
                   <img src={post.thumbnail} alt={post.title} />
@@ -162,6 +208,15 @@ export default function BlogPost() {
             <aside className="editorial-sidebar">
               <div className="editorial-sidebar-inner">
 
+                {essay && (
+                  <div className="essay-excerpt">
+                    <div className="sidebar-label">Opinion · 0{essayIndex + 1}</div>
+                    <blockquote>“{essay.quote}”</blockquote>
+                    <Link href={`/post/${companion.slug}`}>
+                      {essayIndex === 0 ? "Read the second essay →" : "← Read the first essay"}
+                    </Link>
+                  </div>
+                )}
                 {/* Category + tags */}
                 <div className="sidebar-block">
                   <div className="sidebar-label">Category</div>
@@ -198,7 +253,7 @@ export default function BlogPost() {
                 </div>
 
                 {/* Share */}
-                <div className="sidebar-block sidebar-share">
+                <div id="essay-share" className="sidebar-block sidebar-share">
                   <div className="sidebar-label">Share</div>
                   <div className="sidebar-share-links">
                     <a
@@ -225,6 +280,7 @@ export default function BlogPost() {
           </div>
         </div>
 
+        </div>
         {/* Below-article components */}
         <div className="editorial-below container">
           <SocialShareButtons

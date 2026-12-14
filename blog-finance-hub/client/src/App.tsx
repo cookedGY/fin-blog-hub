@@ -1,3 +1,5 @@
+import Opening from "./components/Opening";
+import SankofaCollection from "./pages/SankofaCollection";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/react";
@@ -61,6 +63,7 @@ function Router() {
       <Route path="/studio/:mode/published/:id" component={StudioRoute} />
       <Route path="/studio" component={StudioRoute} />
       <Route path="/case-studies/iomega" nest component={IomegaRoute} />
+      <Route path="/sankofa" component={SankofaCollection} />
       <Route path="/journey" component={Journey} />
       <Route path="/projects" component={Projects} />
       <Route path="/portfolio" component={Portfolio} />
@@ -85,6 +88,7 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light" switchable>
         <TooltipProvider>
+          <Opening />
           <Toaster />
           <BrowserRouter hook={usePageLocation}><Router /></BrowserRouter>
           <FlowerAnimation layer="back" scope="site" />

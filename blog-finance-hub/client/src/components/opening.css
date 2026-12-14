@@ -1,0 +1,54 @@
+.site-opening {
+  --rose: #91395a;
+  --sankofa-gold: #d7a042;
+  --duration: 1550ms;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+  color: var(--rose);
+  background: radial-gradient(ellipse at 50% 45%,#fffdf8 5%,#fff6f6 49%,#f6d9e3);
+  animation: opening-fade var(--duration) both;
+}
+.site-opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/bamboo-clouds-portfolio.png") center/cover;
+  opacity: .12;
+  mask-image: linear-gradient(115deg,black,transparent 55%,#0008);
+}
+.dark .site-opening { --rose: #ffbed2; background: radial-gradient(ellipse at 50% 45%,#3a2936,#151e1e); }
+.opening-mark { display: grid; place-items: center; width: 140px; height: 140px; margin: auto; }
+.opening-mark > * { grid-area: 1/1; }
+.opening-ring { border: 1px solid; border-radius: 50%; width: 106px; height: 106px; animation: opening-ring var(--duration) both; }
+.opening-mark svg { width: 68px; height: 68px; overflow: visible; }
+.opening-mark .opening-bird { width: 96px; height: 96px; animation: opening-bird var(--duration) both; }
+.opening-globe { animation: opening-globe var(--duration) both; }
+.opening-lock { animation: opening-lock var(--duration) both; }
+.opening-lock path:first-child { transform-origin: 19px 35px; animation: opening-unlock var(--duration) both; }
+.opening-brand { font: bold 29px/1.2 Georgia,serif; letter-spacing: -1px; color: var(--text-main); }
+.opening-brand i { color: var(--rose); }
+.opening-caption { font: 600 10px/1.5 Arial,sans-serif; text-transform: uppercase; letter-spacing: 3px; margin-top: 12px; animation: opening-fade 970ms both; }
+@keyframes opening-fade { 79% { opacity: 1; } to { opacity: 0; } }
+@keyframes opening-globe {
+  from { transform: rotate(-32deg) scale(.83); }
+  19% { opacity: 1; transform: rotate(75deg); }
+  32%, to { opacity: 0; transform: rotate(155deg) scale(.46); }
+}
+@keyframes opening-lock {
+  from, 21% { opacity: 0; transform: scale(.65); }
+  32%, 51% { opacity: 1; transform: none; }
+  61%, to { opacity: 0; transform: scale(1.24); }
+}
+@keyframes opening-unlock { 34% { transform: none; } 49%, to { transform: translateY(-4px) rotate(-32deg); } }
+@keyframes opening-bird {
+  from, 51% { opacity: 0; transform: scale(.65); }
+  65%, 79% { opacity: 1; transform: none; }
+  94%, to { opacity: 0; transform: scale(1.18); }
+}
+@keyframes opening-ring { from, 51% { opacity: .32; } 76%, to { opacity: 0; transform: scale(2.2); } }
+@media (prefers-reduced-motion: reduce) { .site-opening { display: none; } }
