@@ -8,7 +8,7 @@ import { createProjectFile, getProjectFilesByUserId, deleteProjectFile, getAllPu
 import { storagePut } from "./storage";
 import { logAuditEvent, getAuditLogs, getFailedAuthAttempts, getBlockedRequests } from "./audit";
 import { newsletterRouter } from "./newsletter";
-import { sendContactEmail } from "./email";
+import { contactInput, deliverContact } from "./contact";
 
 // Allowed MIME types for file uploads
 const ALLOWED_MIME_TYPES = [
@@ -196,22 +196,7 @@ export const appRouter = router({
 
   // Contact form — sends email to dekena.wade@gmail.com
   contact: router({
-    send: publicProcedure
-      .input(z.object({
-        name: z.string().min(1, "Name is required").max(100),
-        email: z.string().email("Invalid email address"),
-        subject: z.string().min(1, "Subject is required").max(200),
-        message: z.string().min(10, "Message must be at least 10 characters").max(5000),
-      }))
-      .mutation(async ({ input }) => {
-        await sendContactEmail({
-          fromName: input.name,
-          fromEmail: input.email,
-          subject: input.subject,
-          message: input.message,
-        });
-        return { success: true };
-      }),
+    send: publicProcedure.input(contactInput).mutation(({ input }) => deliverContact(input)),
   }),
 
   // Newsletter procedures

@@ -1,7 +1,8 @@
 {
   "rewrites": [
+    { "source": "/api/trpc/contact.send", "destination": "/api/contact" },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]
