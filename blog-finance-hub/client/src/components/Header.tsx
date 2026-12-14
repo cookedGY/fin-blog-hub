@@ -109,7 +109,6 @@ export default function Header() {
           <Link href="/contact" onClick={closeNav}>Contact</Link>
           <SectionLink href="/#life" onClick={closeNav}>Life & Growth</SectionLink>
           <SectionLink href="/#fun" onClick={closeNav}>Fun Stuff</SectionLink>
-          <SectionLink href="/#about" onClick={closeNav}>About</SectionLink>
           
           {/* Mobile Search Trigger inside menu */}
           <button 

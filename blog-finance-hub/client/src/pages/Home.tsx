@@ -5,7 +5,7 @@ import { Link } from "wouter";
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ArrowUpRight, Code2, Database, GitBranch, type LucideIcon } from "lucide-react";
+import { Code2, Database, GitBranch, type LucideIcon } from "lucide-react";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { POSTS } from "@/data/posts";
 
@@ -73,7 +73,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a href="#latest" className="btn btn-primary">Read the latest</a>
-              <a href="#about" className="btn btn-ghost">Who’s De?</a>
+              <Link href="/portfolio" className="btn btn-ghost">Who’s De?</Link>
             </div>
           </div>
           <div className="hero-card">
@@ -453,40 +453,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NEWSLETTER SECTION */}
-      <section className="home-letter">
-        <NewsletterSignup source="homepage" />
-      </section>
-
-      {/* ABOUT SECTION */}
-      <section className="home-bio" id="about">
-        <div className="about-grid">
-          <div className="about-text">
-            <Sankofa decorative className="letter-emblem" />
-            <p className="letter-label">About me</p>
-            <h2 className="about-title">I’m <em>Dekena Wade.</em></h2>
-            <p className="about-intro">
-              I’m a Guyanese American based in Brooklyn. I studied finance, worked in insurance and AI, and keep finding my way back to public policy.
-            </p>
-            <p className="about-body">
-              I worked on a neighborhood budget before I ever worked at a bank. That’s part of why I write for people who may never own a share of a company but still depend on it for a paycheck or a service.
-            </p>
-            <Link href="/portfolio" className="btn btn-primary about-cta">Explore my portfolio <ArrowUpRight size={17} aria-hidden="true" /></Link>
-          </div>
-          <div className="about-card">
-            <h3>Quick background</h3>
-            <dl>
-              <div><dt>Education</dt><dd>Finance graduate, class of 2026</dd></div>
-              <div><dt>Home</dt><dd>Brooklyn, NY · Guyanese roots</dd></div>
-              <div><dt>Experience</dt><dd>JPMorgan, EY, PwC, Aon, Handshake and more</dd></div>
-              <div><dt>Learning</dt><dd>Python, Git, databases, React, TypeScript and AI systems</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <Footer />
+      <div className="home-retreat">
+        <section className="home-letter" aria-label="Newsletter">
+          <NewsletterSignup source="homepage" />
+        </section>
+        <Footer />
+      </div>
     </div>
   );
 }

@@ -21,8 +21,8 @@ export default function NewsletterSignup({
           <div className="letter-intro">
             <div>
               <p className="letter-label">DeCodes Life newsletter</p>
-              <h2>New essays <em>in your inbox</em></h2>
-              <p>I write about finance, technology and public policy, and how they affect everyday life.</p>
+              <h2>Join the <em>inner circle</em></h2>
+              <p>Get my latest essays on finance, technology and public policy delivered to your inbox.</p>
             </div>
           </div>
         ) : (
@@ -46,7 +46,7 @@ export default function NewsletterSignup({
             type="email"
             name="email"
             autoComplete="email"
-            placeholder="your.email@example.com"
+            placeholder={home ? "Your email address" : "your.email@example.com"}
             required
             className="input-field"
           />
