@@ -1,0 +1,39 @@
+/* Keep the provider mounted with its attribution. The visible controls are
+   ordinary buttons so no native popup needs to escape the modal. */
+.language-dialog #site-translator select { display: none; }
+.language-list { min-width: 0; }
+.language-list input {
+  display: block;
+  width: 100%;
+  padding: .75rem 1rem;
+  font-size: 1rem;
+  color: inherit;
+  background: #fff9;
+  border: 1px solid #ad607e88;
+  border-radius: .85rem;
+}
+.dark .language-list input { background: #221922; }
+.language-list input::placeholder { color: inherit; opacity: .75; }
+.language-list ul {
+  max-height: min(38dvh, 19rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: .5rem;
+}
+.language-list li + li { border-top: 1px solid #ad607e33; }
+.language-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  width: 100%;
+  min-height: 46px;
+  text-align: start;
+  padding: .65rem .8rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  border-radius: .6rem;
+}
+.language-list button span[lang] { opacity: .8; font-size: .9rem; }
+.language-list button:hover, .language-list button:focus-visible { background: #ba637627; }
+.language-list :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }

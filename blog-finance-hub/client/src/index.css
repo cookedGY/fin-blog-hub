@@ -3364,3 +3364,132 @@ section[id] { scroll-margin-top: 6rem; }
   }
   .story-column .story-sidebar button span:last-child { display: none; }
 }
+
+/* Homepage newsletter and author introduction */
+.home-letter, .home-bio {
+  --letter-ink: #492c38;
+  --letter-accent: #823454;
+  --letter-edge: #ad607e45;
+  --letter-paper: #fffbf9f2;
+  --letter-wash: #fff5f3;
+}
+.dark :is(.home-letter,.home-bio) {
+  --letter-ink: #fff1f6;
+  --letter-accent: #ffc5db;
+  --letter-edge: #f9bcd64a;
+  --letter-paper: #29222bf5;
+  --letter-wash: #302631;
+}
+.home-letter, .home-bio { width: 100%; max-width: 1260px; margin-inline: auto; padding-inline: 48px; }
+.home-letter { padding-block: 48px 24px; }
+.home-letter .newsletter-signup, .home-bio :is(.about-text,.about-card) {
+  padding: clamp(1.5rem, 3.1vw, 3rem);
+  background: var(--letter-paper);
+  color: var(--letter-ink);
+  border: 1px solid var(--letter-edge);
+  border-radius: 28px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px #42172515;
+}
+.home-letter .newsletter-signup {
+  max-width: none;
+  background:
+    linear-gradient(90deg, var(--letter-wash) 8%, var(--letter-paper) 40%, transparent 76%),
+    url(/images/bamboo-clouds-portfolio.png) center 59%/cover;
+}
+.home-letter .newsletter-signup-content { display:block; max-width:53%; }
+.letter-emblem {
+  position:absolute;
+  width:72px;
+  right:30px;
+  top:22px;
+  color:var(--letter-accent);
+  --sankofa-gold:#d89740;
+}
+.letter-label, .home-bio dt {
+  color: var(--letter-accent);
+  font: 650 .72rem/1.5 Inter,sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  margin: 0;
+}
+.letter-intro h2, .home-bio .about-title, .home-bio .about-card h3 {
+  font: 600 clamp(36px,3.55vw,52px)/1.1 "Cormorant Garamond",serif;
+  margin: .36rem 0 .65rem;
+  color: var(--letter-ink);
+}
+.letter-intro h2 { letter-spacing: -.03em; }
+.letter-intro em, .home-bio em { font-style: italic; font-weight: 500; }
+.home-bio .about-title { font-size: 42px; letter-spacing: -.04em; margin-bottom: 20px; }
+.letter-intro p:last-child { font-size: 1rem; line-height: 1.6; margin: 0; }
+.home-letter .newsletter-signup-form { flex-direction: row; gap: .55rem; margin: 22px 0 12px; }
+.home-letter .input-field {
+  background: var(--letter-paper);
+  color: var(--letter-ink);
+  border: 1px solid var(--letter-edge);
+  border-radius: 14px;
+  font-size: 1rem;
+  min-width: 0;
+  flex: 1;
+  padding-inline: 1rem;
+  height: 3.2rem;
+}
+.home-letter .input-field::placeholder { color: inherit; opacity: .72; }
+.home-letter .subscribe-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  background: var(--letter-accent);
+  color: var(--letter-paper);
+  width: auto;
+  height: 3.2rem;
+  padding-inline: 1.4rem;
+  border-radius: 14px;
+  font: 600 .95rem Inter,sans-serif;
+}
+.home-bio .about-cta.btn {
+  background: none;
+  border: none;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  padding: 0;
+  height: 36px;
+  color: var(--letter-ink);
+  box-shadow: none;
+}
+.home-letter .subscribe-button:hover, .home-bio .about-cta:hover { filter: brightness(1.12); }
+.home-letter .newsletter-privacy { text-align: start; margin: 0; color: var(--letter-ink); font-size: .84rem; }
+.home-bio { padding-bottom: 48px; scroll-margin-top: 7rem; }
+.home-bio .about-grid { gap: 1.5rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.home-bio .about-text { position:relative; display: flex; flex-direction: column; align-items: start; justify-content: center; }
+.home-bio .about-intro, .home-bio .about-body { font-size: 1.03rem; line-height: 1.72; margin: 0 0 1rem; color: inherit; font-weight: 400; }
+.home-bio .about-card h3 { margin: 0 0 1rem; font-size: 30px; }
+.home-bio dl { counter-reset: background-row; }
+.home-bio .about-card dl > div { display:grid; grid-template-columns: 9rem 1fr; gap:.5rem; border-top: 1px solid var(--letter-edge); padding-block: 1rem; }
+.home-bio .about-card dl > div:last-child { padding-bottom: 0; }
+.home-bio dt { display:flex; gap:.6rem; align-items: center; letter-spacing:.075em; }
+.home-bio dt::before {
+  counter-increment: background-row;
+  content: counter(background-row, decimal-leading-zero);
+  font: italic 22px Georgia,serif;
+  color: var(--letter-accent);
+}
+.home-bio dd { font-size:.96rem; line-height:1.55; }
+@media(max-width: 940px) {
+  .home-letter, .home-bio { padding-inline: 16px; }
+  .home-letter { padding-block: 26px 15px; }
+  .home-letter .newsletter-signup {
+    padding-top: 152px;
+    background:
+      linear-gradient(0deg, var(--letter-wash) 45%, var(--letter-paper) 68%, transparent 98%),
+      url(/images/bamboo-clouds-portfolio.png) center 64%/cover;
+  }
+  .home-letter .newsletter-signup-content { max-width: none; }
+  .home-bio .about-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .letter-emblem { width: 45px; top: 15px; }
+}
+@media(max-width: 570px) {
+  .home-letter .newsletter-signup-form { flex-direction:column; min-width: 0; }
+  .home-letter .input-field { width: 100%; flex: auto; }
+  .home-bio .about-card dl > div { grid-template-columns:1fr; gap:.3rem; }
+}
