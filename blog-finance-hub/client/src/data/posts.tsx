@@ -17,6 +17,89 @@ export interface Post {
 }
 
 export const POSTS: Record<string, Post> = {
+  "yeah-i-was-short-sighted": {
+    slug: "yeah-i-was-short-sighted",
+    tag: "Life & Growth",
+    title: "Yeah, I Was Short-Sighted",
+    date: "December 13, 2026",
+    description: "Working in AI enablement brought me back to a question I wish I’d asked sooner. Who do you go to when you’re worried about the work you’re doing?",
+    seoKeywords: ["AI enablement", "cybersecurity", "public policy", "AI governance", "technology staffing"],
+    seoDescription: "Working in AI enablement brought me back to a question I wish I’d asked sooner. Who do you go to when you’re worried about the work you’re doing?",
+    content: (
+      <>
+        <p>Three years ago, I was already pretty skeptical about AI. I think that’s part of why I’ve been so embarrassed lately.</p>
+        <p>I wanted to know how much electricity we’d use if AI became part of everybody’s day-to-day life. I was curious about the data centers we’d have to build, where we’d source the hardware, and what that kind of demand would mean for all the other industries relying on some of the same materials.</p>
+        <p>I could follow that train of thought all the way back to where we’d get the raw materials for a piece of equipment. Somehow, once that equipment was up and running, I was comfortable assuming somebody had the rest covered.</p>
+        <p>I’ve thought about that a lot over the past three months.</p>
+        <p>Working on the AI enablement side of things, I got to be part of something I’d been eager to do for a long time. I’d finally made my way into tech. Around the same time, I kept hearing about cyberattacks, some of which seemed very targeted to me. And I started to realize how little I knew about what it took to keep an institution’s systems running.</p>
+        <p>I had a lot of faith in the rules I assumed were in place to protect our information. I figured that if someone managed to take down a website we depended on, the institution could respond pretty quickly. It genuinely surprised me to learn how much routine maintenance could fall behind.</p>
+        <p>What’s been hard to admit is that I already knew how much pressure there was to cut costs on technology teams. I remember thinking there was some merit to the argument that companies had overhired, especially in tech sales. I gave very little thought to what the workload might look like for the people who stayed.</p>
+        <p>I started to get a sense of how thin some teams were stretched. They were helping people adopt AI while trying to anticipate how someone might use it to attack their systems. Even within their own organizations, they had to contend with people finding ways around security policies.</p>
+        <p>And here I was, trying to help people get comfortable using AI. I wish I’d spent more time wondering what I was asking of my colleagues in the process.</p>
+        <p>There was another part of this that I had a hard time talking about. I knew people who’d majored in tech who were struggling to get a job. As happy as I was to finally get some experience, there were moments when I felt like I was taking up a space one of them was supposed to be in.</p>
+        <p>I wanted to speak up about some of what concerned me. I didn’t feel comfortable doing that in the environment I was in. And even if I had, I honestly couldn’t have told you where to start.</p>
+        <p>I regret that. Especially given how much of my time around City Hall I’d spent taking an interest in public policy, I wish I’d been as curious about how to advocate for something in tech as I’d been about how to get into the field.</p>
+        <p>I’ve since come across a passage in the <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer">AI Risk Management Framework</a> that the National Institute of Standards and Technology released in January 2023. In a section called GOVERN 2.1, the voluntary guidance says the people working in an organization should understand who’s responsible for managing AI risks and how to communicate about them.</p>
+        <p>What I wish I’d had was somewhere to go before I even knew whether what I was worried about was a problem.</p>
+        <p>At the institution where I worked, there wasn’t a central AI enablement committee I could go to. Different teams had their own AI projects, and very little about that work was shared across the institution in a way I could see. I didn’t know who else might have been asking the same questions or what they’d already figured out.</p>
+        <p>I’d spent a lot of time wishing I’d had the courage to speak up. Reading that passage, I started to wonder how much easier it would’ve been to say something if I’d known who I could sit down with and ask, “Are you seeing this, too?”</p>
+        <p>I have so much appreciation now for the policymakers who saw some of this coming. I think about how difficult it must be to make a case for funding the people who keep a service running when, as far as most of us can tell, it’s working just fine. For a long time, the fact that it worked was enough for me to assume those people had everything they needed.</p>
+        <p>I feel a little foolish saying that out loud. I also feel more drawn to policy than I have in a long time.</p>
+        <p>I’d like to go back and read some of the proposals I paid very little attention to three years ago. I’d like to hear from the people responsible for putting those recommendations into practice, especially about what they’ve had to put off and what they wish someone had asked them before a decision was made.</p>
+        <p>And the next time I’m helping introduce a new tool at work, I want to know early on who’ll be looking after it, what else is already on their plate, and where any of us can go if we’re worried about how it’s being used.</p>
+        <p>I still want to know where we’re going to get all that electricity. I just wish I’d been as curious about the people keeping the lights on.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>National Institute of Standards and Technology, <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer">Artificial Intelligence Risk Management Framework (AI RMF 1.0)</a>, January 2023, GOVERN 2.1.</li>
+        </ul>
+      </>
+    ),
+  },
+  "politics-of-emerging-technology": {
+    slug: "politics-of-emerging-technology",
+    tag: "Global De",
+    title: "I Didn’t Understand How Political Emerging Technology Could Be",
+    date: "December 13, 2026",
+    description: "I was excited to help people adopt AI. I was also watching my peers struggle to find their first jobs in tech.",
+    seoKeywords: ["technology policy", "AI and work", "Iomega", "social safety nets", "AI transparency"],
+    seoDescription: "I was excited to help people adopt AI. I was also watching my peers struggle to find their first jobs in tech.",
+    content: (
+      <>
+        <p>One of the things I’ve had a hard time reconciling over the past few months is how much I wanted an opportunity to work in technology and how uneasy I felt once I got one.</p>
+        <p>In hindsight, entering the technology sector felt a little like walking into a burning house. If you’re familiar with the scene from <em>Community</em> where Donald Glover’s character, Troy, walks back into the apartment carrying pizzas and finds the place in chaos, that’s probably the closest visual representation of how I felt.</p>
+        <p>I’d been following the pressure on companies to cut costs and scale back their technology teams. Meanwhile, there was an extraordinary amount of excitement about AI. I shared in that excitement.</p>
+        <p>What I hadn’t quite reconciled was how much money companies were prepared to <a href="https://decodes.space/post/the-great-tech-deinvestment" target="_blank" rel="noopener noreferrer">invest in AI infrastructure</a> and how reluctant some seemed to invest in the people I knew who were trying to get their first jobs in tech.</p>
+        <p>Working in AI enablement, I found myself encouraging people to adopt a technology while growing increasingly uneasy about the circumstances surrounding its implementation. Some of the tasks I was excited about making easier were the very tasks I would have welcomed the opportunity to learn on the job.</p>
+        <p>I’d been so preoccupied with finding my way into technology that I’d given very little thought to who would get that opportunity after me.</p>
+        <p>If a department saves twenty hours a week, for instance, it might finally have time to train a new employee. It might also decide it can manage without hiring one. I wish I’d been more curious about who got to make that decision and how much say the people doing the work would have.</p>
+        <p>At the institution where I worked, different teams had their own AI initiatives. I had little insight into what other departments were working on, and there wasn’t a central AI enablement committee I could approach. Even now, I wonder whether some of my colleagues were having similar reservations.</p>
+        <p>I used to think I wanted more coverage of AI. What I wanted in that setting was a more open conversation about what we were trying to accomplish and what it would mean for the people working there.</p>
+        <p>I’ve come to appreciate how many different things we mean by transparency. In the debate over open-weight and open-source AI, for example, the <a href="https://opensource.org/ai/open-source-ai-definition" target="_blank" rel="noopener noreferrer">Open Source Initiative’s definition</a> goes beyond access to a model’s weights to include code, information about the training data and the freedom to study and modify the system. Even with that access, an employee could still know very little about how their employer planned to use it.</p>
+        <p>I’m a little embarrassed by how unprepared I was for the politics of technology, especially considering how much of my time around City Hall I spent thinking about public policy.</p>
+        <p>When I <a href="https://iomegafin-usztjjag.manus.space/" target="_blank" rel="noopener noreferrer">analyzed Iomega Corporation</a>, I went back through financial data from the 1990s. I was fascinated by the international cooperation involved in developing storage technology. I could appreciate what a delayed shipment of components might mean for a company’s earnings. I gave considerably less thought to who could decide whether that shipment was allowed to leave in the first place.</p>
+        <p>In December 2024, the U.S. Department of Commerce <a href="https://www.bis.gov/press-release/commerce-strengthens-export-controls-restrict-chinas-capability-produce-advanced-semiconductors-military" target="_blank" rel="noopener noreferrer">announced export controls on certain chipmaking equipment, software and high-bandwidth memory</a>, citing concerns about China’s ability to produce advanced chips for military applications.</p>
+        <p>I’ve been thinking about how often the technologies we depend on for commerce also shape the course of a conflict. More than a century ago, tanks, cannons and machine guns shaped the battlefields of the First World War, while <a href="https://www.iwm.org.uk/history/first-world-war/western-front/transport-and-supply" target="_blank" rel="noopener noreferrer">railways helped sustain armies in the field for years</a>. What unsettles me about the railways is how easily I can imagine studying their economic benefits and giving very little consideration to their role in prolonging a war.</p>
+        <p>I recognize a similar gap in the way I thought about AI. I was eager to learn what it could do and assumed that the people responsible for regulating its use were keeping pace. I have a much greater appreciation now for the policymakers who were asking early on what protections people would need. I regret how little attention I paid to those discussions while I was actively encouraging others to use the technology.</p>
+        <p>My concern about hiring has grown since the January 2025 directive for agencies to <a href="https://www.whitehouse.gov/presidential-actions/2025/01/ending-radical-and-wasteful-government-dei-programs-and-preferencing/" target="_blank" rel="noopener noreferrer">close federal DEI offices</a> and the <a href="https://www.whitehouse.gov/presidential-actions/2025/01/ending-illegal-discrimination-and-restoring-merit-based-opportunity/" target="_blank" rel="noopener noreferrer">revocation of Executive Order 11246, which required covered federal contractors to take affirmative action</a>. I’ve had the impression that fewer people like me are getting hired. I can’t tell from my own experience how much those policy changes or AI have contributed to what I’m seeing.</p>
+        <p>What I can speak to is how discouraging it feels to watch efforts to widen access to employment lose support at the same time I’m questioning whether some of the work I championed could narrow that access further.</p>
+        <p>I’ve <a href="https://decodes.space/post/safety-nets-middle-class" target="_blank" rel="noopener noreferrer">written before about defending social safety nets in my microeconomics class</a>. It gives me some comfort to know that people who share those concerns have a voice in deciding which bills become law.</p>
+        <p>Still, I think about how quickly one setback can lead to another for a working family. A car repair goes on a credit card. If the <a href="https://www.consumerfinance.gov/ask-cfpb/when-can-my-credit-card-company-increase-my-interest-rate-what-can-i-do-to-get-the-rate-back-down-en-69/" target="_blank" rel="noopener noreferrer">interest rate on that variable-rate card rises</a>, the balance can become more expensive to carry. Then the extra shift someone was counting on to pay it down disappears from the holiday schedule.</p>
+        <p>It makes me sad to think about someone who spent the year helping an institution run more efficiently going home in December wondering how to make up the difference in their paycheck. I worry about what that experience does to their trust in the institution, too.</p>
+        <p>I still want to work in technology. I’m also beginning to understand why I feel such a pull to return to public policy.</p>
+        <p>Those twenty hours a week sound very different to me now. I’d like to know what the people who saved them would do with that time if the decision were theirs. And I’d like to be part of making sure they get asked while the decision is still open.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://opensource.org/ai/open-source-ai-definition" target="_blank" rel="noopener noreferrer">Open Source Initiative, The Open Source AI Definition</a></li>
+          <li><a href="https://iomegafin-usztjjag.manus.space/" target="_blank" rel="noopener noreferrer">Iomega Corporation financial analysis, 1995–2007</a></li>
+          <li><a href="https://www.bis.gov/press-release/commerce-strengthens-export-controls-restrict-chinas-capability-produce-advanced-semiconductors-military" target="_blank" rel="noopener noreferrer">U.S. Department of Commerce, semiconductor export controls, December 2, 2024</a></li>
+          <li><a href="https://www.iwm.org.uk/history/first-world-war/western-front/transport-and-supply" target="_blank" rel="noopener noreferrer">Imperial War Museums, Transport and Supply During the First World War</a></li>
+          <li><a href="https://www.consumerfinance.gov/ask-cfpb/when-can-my-credit-card-company-increase-my-interest-rate-what-can-i-do-to-get-the-rate-back-down-en-69/" target="_blank" rel="noopener noreferrer">Consumer Financial Protection Bureau, When can my credit card company increase my interest rate?</a></li>
+          <li><a href="https://www.whitehouse.gov/presidential-actions/2025/01/ending-radical-and-wasteful-government-dei-programs-and-preferencing/" target="_blank" rel="noopener noreferrer">White House, federal DEI programs, January 20, 2025</a></li>
+          <li><a href="https://www.whitehouse.gov/presidential-actions/2025/01/ending-illegal-discrimination-and-restoring-merit-based-opportunity/" target="_blank" rel="noopener noreferrer">White House, revocation of Executive Order 11246, January 21, 2025</a></li>
+        </ul>
+      </>
+    ),
+  },
   "the-great-tech-deinvestment": {
     slug: "the-great-tech-deinvestment",
     tag: "De's Financial Takes",

@@ -1,3 +1,4 @@
+import Sankofa from "./Sankofa";
 import { categoryLabel } from "@/lib/categoryLabel";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
@@ -57,9 +58,12 @@ export default function Header() {
   return (
     <header className="nav">
       <div className="nav-inner container relative">
-        <Link href="/" className="logo" onClick={closeNav}>
-          <span className="logo-main">DeCodes Life</span>
-          <span className="logo-sub">by Dekena Wade</span>
+        <Link href="/" className="nav-brand" onClick={closeNav}>
+          <Sankofa className="nav-emblem" decorative />
+          <span className="logo">
+            <span className="logo-main">DeCodes Life</span>
+            <span className="logo-sub">by Dekena Wade</span>
+          </span>
         </Link>
 
         <div className="flex items-center gap-4">
