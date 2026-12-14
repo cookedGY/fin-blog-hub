@@ -445,10 +445,10 @@ export default function Home() {
           <div className="about-text">
             <h2 className="about-title">About Me</h2>
             <p className="about-intro">
-              I’m Dekena Wade, a Brooklyn-based, Guyanese-rooted graduate drawn to a recurring question: what could go wrong, what signals matter, and how can we make a better decision? My interests span business and financial risk, cybersecurity, and IT.
+              I’m Dekena Wade, a Guyanese American based in Brooklyn. I studied finance, worked in insurance and AI, and keep finding my way back to public policy.
             </p>
             <p className="about-body">
-              My finance background is a starting point. Through analysis, project work, and learning to code, I’m building the technical skills to investigate systems and communicate what I find—across industries, rather than within one lane.
+              On DeCodes Life, I write about the decisions behind the numbers. Who gets heard when a company adopts a new tool? Who keeps it running? And what changes for the people who depend on it?
             </p>
             <Link href="/portfolio" className="btn btn-primary about-cta">See About Me & Portfolio</Link>
           </div>

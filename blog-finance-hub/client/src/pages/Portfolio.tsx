@@ -161,14 +161,22 @@ export default function Portfolio() {
               </Link>
             </div>
           </div>
-          <p className="portfolio-intro-card text-lg text-muted-foreground max-w-3xl">
-            I’m Dekena Wade. I’m interested in identifying risk, understanding how systems work,
-            and turning complex information into useful decisions. That curiosity spans business and
-            financial risk, cybersecurity, and IT—and it can travel across banking, audit, tech, and beyond.
-            My finance degree and experience in analysis, insurance, consulting, and AI evaluation
-            give me a foundation. I’m now building my technical skills to ask better questions,
-            investigate signals, and explain what I find.
-          </p>
+          <div className="portfolio-intro-card text-lg max-w-3xl">
+            <p>
+              Hi, I’m De. I’m a Guyanese American based in Brooklyn. I studied finance,
+              and I have a habit of getting curious about the people behind the numbers.
+            </p>
+            <p>
+              Take a line in a financial report about cutting technology costs. After
+              working in AI enablement, I want to know what the team had to put on hold
+              and who got a say in that decision.
+            </p>
+            <p>
+              Questions like these keep drawing me back to public policy, an interest
+              that goes back to my time around City Hall. Here you can explore my
+              financial case studies and the tools I’m building to evaluate AI.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -176,7 +184,7 @@ export default function Portfolio() {
         <div className="max-w-5xl mx-auto">
           <div className="section-header portfolio-section-header">
             <h2>Experience Snapshot</h2>
-            <p>The experiences that shaped how I approach risk, evidence, business decisions, and technology.</p>
+            <p>What I learned about risk and decision-making in finance, insurance, consulting, and AI.</p>
           </div>
           <div className="experience-grid">
             {experienceHighlights.map((item) => (
@@ -197,7 +205,7 @@ export default function Portfolio() {
             className={`portfolio-split-grid ${isFinanceActive ? "is-finance-active" : ""} ${isTechActive ? "is-tech-active" : ""}`}
           >
             <div
-              className={`portfolio-pane portfolio-pane-finance ${isFinanceActive ? "is-active" : ""} ${isTechActive ? "is-inactive" : ""} group/column cursor-pointer rounded-3xl border border-sky-200/70 bg-sky-50/70 p-4 transition-all duration-300 hover:border-sky-400/60 hover:shadow-lg md:p-5`}
+              className={`portfolio-pane portfolio-pane-finance ${isFinanceActive ? "is-active" : ""} ${isTechActive ? "is-inactive" : ""} group/column cursor-pointer rounded-3xl border border-rose-200/70 bg-rose-50/70 p-4 transition-all duration-300 hover:border-rose-400/60 hover:shadow-lg md:p-5`}
               onClick={() => setActivePane("finance")}
               onFocusCapture={() => setActivePane("finance")}
               onMouseEnter={() => setActivePane("finance")}
@@ -205,7 +213,7 @@ export default function Portfolio() {
             >
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div>
-                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-100 text-sky-700">
+                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-rose-100 text-rose-700">
                     <BriefcaseBusiness className="h-5 w-5" />
                   </div>
                   <h3 className="text-2xl font-serif font-bold text-foreground">Business Analysis & Case Studies</h3>
@@ -213,14 +221,14 @@ export default function Portfolio() {
                     Company analysis, financial storytelling, market context, and business strategy.
                   </p>
                 </div>
-                <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-700">
+                <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-medium text-rose-700">
                   Business analysis
                 </span>
               </div>
 
               <div className="mb-5 flex flex-wrap gap-2">
                 {["Financial analysis", "Market research", "Strategy", "Presentation"].map((skill) => (
-                  <span key={skill} className="rounded-full border border-sky-200 bg-white/70 px-3 py-1 text-xs text-sky-700">
+                  <span key={skill} className="rounded-full border border-rose-200 bg-white/70 px-3 py-1 text-xs text-rose-700">
                     {skill}
                   </span>
                 ))}
@@ -228,15 +236,15 @@ export default function Portfolio() {
 
               {!isFinanceActive && (
                 <div className="mb-5 grid gap-3 text-sm text-muted-foreground">
-                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-white/75 p-4">
-                    <span className="font-medium text-foreground">4 featured pieces</span>
-                    <span className="text-right text-sky-700">Nokia, IOMEGA, AG, NVDA</span>
+                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-white/75 p-4">
+                    <span className="font-medium text-foreground">{financeWork.length} featured pieces</span>
+                    <span className="text-right text-rose-700">Nokia, IOMEGA, AG, NVDA</span>
                   </div>
-                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-white/75 p-4">
+                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-white/75 p-4">
                     <span className="font-medium text-foreground">Recruiter signal</span>
-                    <span className="text-right text-sky-700">Analysis to presentation</span>
+                    <span className="text-right text-rose-700">Analysis to presentation</span>
                   </div>
-                  <div className="rounded-2xl border border-sky-200 bg-white/75 p-4 text-sky-700">
+                  <div className="rounded-2xl border border-rose-200 bg-white/75 p-4 text-rose-700">
                     Hover or tap to reveal the finance case studies.
                   </div>
                 </div>
@@ -244,8 +252,8 @@ export default function Portfolio() {
 
               {isFinanceActive && (
                 <>
-                  <div className="mb-5 rounded-2xl border border-sky-200 bg-white/75 p-4 text-sm text-muted-foreground">
-                    <p className="font-medium text-sky-700 mb-1">Why these projects matter</p>
+                  <div className="mb-5 rounded-2xl border border-rose-200 bg-white/75 p-4 text-sm text-muted-foreground">
+                    <p className="font-medium text-rose-700 mb-1">Why these projects matter</p>
                     <p>
                       These began as class-based analyses that I wanted to elevate because I had to present
                       them to my professor and classmates. I focused on making the work visual, easy to digest,
@@ -256,7 +264,7 @@ export default function Portfolio() {
                   <div className="portfolio-project-list animate-in fade-in slide-in-from-top-2 duration-300">
                     {financeWork.map((project) => (
                       <a key={project.title} href={project.href} target="_blank" rel="noopener noreferrer" className="group/card block">
-                        <Card className="overflow-hidden transition-all duration-300 group-hover/card:-translate-y-1 group-hover/card:border-sky-400/70 group-hover/card:shadow-md">
+                        <Card className="overflow-hidden transition-all duration-300 group-hover/card:-translate-y-1 group-hover/card:border-rose-400/70 group-hover/card:shadow-md">
                           <CardHeader className="pb-3">
                             <div className="flex items-start justify-between gap-3">
                               <div>
@@ -264,7 +272,7 @@ export default function Portfolio() {
                                 <CardTitle className="text-lg">{project.title}</CardTitle>
                                 <CardDescription>{project.subtitle}</CardDescription>
                               </div>
-                              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-hover/card:translate-x-1 group-hover/card:-translate-y-1 group-hover/card:text-sky-700" />
+                              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-hover/card:translate-x-1 group-hover/card:-translate-y-1 group-hover/card:text-rose-700" />
                             </div>
                           </CardHeader>
                           <CardContent>
@@ -276,7 +284,7 @@ export default function Portfolio() {
                                 </span>
                               ))}
                             </div>
-                            <div className="max-h-0 overflow-hidden text-sm text-sky-700 transition-all duration-300 group-hover/card:max-h-24 group-focus-within/card:max-h-24">
+                            <div className="max-h-0 overflow-hidden text-sm text-rose-700 transition-all duration-300 group-hover/card:max-h-24 group-focus-within/card:max-h-24">
                               {project.recruiterNote}
                             </div>
                           </CardContent>
@@ -289,7 +297,7 @@ export default function Portfolio() {
             </div>
 
             <div
-              className={`portfolio-pane portfolio-pane-tech ${isTechActive ? "is-active" : ""} ${isFinanceActive ? "is-inactive" : ""} group/column cursor-pointer rounded-3xl border border-emerald-200/80 bg-emerald-50/75 p-4 transition-all duration-300 hover:border-emerald-500/50 hover:shadow-lg md:p-5`}
+              className={`portfolio-pane portfolio-pane-tech ${isTechActive ? "is-active" : ""} ${isFinanceActive ? "is-inactive" : ""} group/column cursor-pointer rounded-3xl border border-rose-200/80 bg-rose-50/75 p-4 transition-all duration-300 hover:border-rose-500/50 hover:shadow-lg md:p-5`}
               onClick={() => setActivePane("tech")}
               onFocusCapture={() => setActivePane("tech")}
               onMouseEnter={() => setActivePane("tech")}
@@ -297,7 +305,7 @@ export default function Portfolio() {
             >
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div>
-                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-rose-100 text-rose-700">
                     <Bot className="h-5 w-5" />
                   </div>
                   <h3 className="text-2xl font-serif font-bold text-foreground">Tech & Applied AI Work</h3>
@@ -305,14 +313,14 @@ export default function Portfolio() {
                     AI evaluation, data tools, risk monitoring, observability, and finance automation.
                   </p>
                 </div>
-                <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700">
+                <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-medium text-rose-700">
                   Tech
                 </span>
               </div>
 
               <div className="mb-5 flex flex-wrap gap-2">
                 {["Python", "AI evaluation", "Data analysis", "Observability"].map((skill) => (
-                  <span key={skill} className="rounded-full border border-emerald-200 bg-white/70 px-3 py-1 text-xs text-emerald-700">
+                  <span key={skill} className="rounded-full border border-rose-200 bg-white/70 px-3 py-1 text-xs text-rose-700">
                     {skill}
                   </span>
                 ))}
@@ -320,15 +328,15 @@ export default function Portfolio() {
 
               {!isTechActive && (
                 <div className="mb-5 grid gap-3 text-sm text-muted-foreground">
-                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-white/75 p-4">
-                    <span className="font-medium text-foreground">5 featured builds</span>
-                    <span className="text-right text-emerald-700">RAG, eval, risk, anomalies</span>
+                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-white/75 p-4">
+                    <span className="font-medium text-foreground">{techWork.length} featured builds</span>
+                    <span className="text-right text-rose-700">RAG, eval, risk, anomalies</span>
                   </div>
-                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-white/75 p-4">
+                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-white/75 p-4">
                     <span className="font-medium text-foreground">Recruiter signal</span>
-                    <span className="text-right text-emerald-700">Enterprise-style monitoring</span>
+                    <span className="text-right text-rose-700">Enterprise-style monitoring</span>
                   </div>
-                  <div className="rounded-2xl border border-emerald-200 bg-white/75 p-4 text-emerald-700">
+                  <div className="rounded-2xl border border-rose-200 bg-white/75 p-4 text-rose-700">
                     Hover or tap to reveal the applied AI dashboards.
                   </div>
                 </div>
@@ -336,8 +344,8 @@ export default function Portfolio() {
 
               {isTechActive && (
                 <>
-                  <div className="mb-5 rounded-2xl border border-emerald-200 bg-white/75 p-4 text-sm text-muted-foreground">
-                    <p className="font-medium text-emerald-700 mb-1">Why these projects matter</p>
+                  <div className="mb-5 rounded-2xl border border-rose-200 bg-white/75 p-4 text-sm text-muted-foreground">
+                    <p className="font-medium text-rose-700 mb-1">Why these projects matter</p>
                     <p>
                       These builds extend my finance work into dashboards that can rate, evaluate, and flag
                       risk or anomalies. The idea is similar to how software engineering or IT teams monitor
@@ -351,7 +359,7 @@ export default function Portfolio() {
                   <div className="portfolio-project-list animate-in fade-in slide-in-from-top-2 duration-300">
                     {techWork.map((project) => (
                       <Link key={project.title} href={project.href} className="group/card block">
-                        <Card className="overflow-hidden transition-all duration-300 group-hover/card:-translate-y-1 group-hover/card:border-emerald-500/60 group-hover/card:shadow-md">
+                        <Card className="overflow-hidden transition-all duration-300 group-hover/card:-translate-y-1 group-hover/card:border-rose-500/60 group-hover/card:shadow-md">
                           <CardHeader className="pb-3">
                             <div className="flex items-start justify-between gap-3">
                               <div>
@@ -359,7 +367,7 @@ export default function Portfolio() {
                                 <CardTitle className="text-lg">{project.title}</CardTitle>
                                 <CardDescription>{project.subtitle}</CardDescription>
                               </div>
-                              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-hover/card:translate-x-1 group-hover/card:-translate-y-1 group-hover/card:text-emerald-700" />
+                              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-hover/card:translate-x-1 group-hover/card:-translate-y-1 group-hover/card:text-rose-700" />
                             </div>
                           </CardHeader>
                           <CardContent>
@@ -371,7 +379,7 @@ export default function Portfolio() {
                                 </span>
                               ))}
                             </div>
-                            <div className="max-h-0 overflow-hidden text-sm text-emerald-700 transition-all duration-300 group-hover/card:max-h-24 group-focus-within/card:max-h-24">
+                            <div className="max-h-0 overflow-hidden text-sm text-rose-700 transition-all duration-300 group-hover/card:max-h-24 group-focus-within/card:max-h-24">
                               {project.recruiterNote}
                             </div>
                           </CardContent>

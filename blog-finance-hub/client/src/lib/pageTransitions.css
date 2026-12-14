@@ -1,0 +1,76 @@
+/* Keep effects on browser snapshots so fixed controls and page state stay intact. */
+:root[data-motion]::view-transition-old(root),
+:root[data-motion]::view-transition-new(root) {
+  animation: 1.05s ease-in-out both;
+  mix-blend-mode: normal;
+}
+:root[data-motion]::view-transition-image-pair(root) {
+  background-color: #fceaf0;
+}
+:root.dark[data-motion]::view-transition-image-pair(root) {
+  background-color: #342631;
+}
+
+:root[data-motion="keyhole"]::view-transition-old(root) {
+  animation-name: approach-lock;
+}
+:root[data-motion="keyhole"]::view-transition-new(root) {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 120'%3E%3Cpath d='M-11 19A25 25 0 1 1 11 19L21 57Q22 62 17 62H-17Q-22 62-21 57Z'/%3E%3C/svg%3E") center / 100% auto no-repeat;
+  animation-name: through-lock;
+}
+@keyframes approach-lock {
+  50%, 100% { transform: scale(1.65); filter: brightness(.47) sepia(.5) hue-rotate(285deg); }
+}
+@keyframes through-lock {
+  0% { mask-size: 0 auto; transform: scale(.7); }
+  38% { mask-size: 25vmin auto; }
+  100% { mask-size: 460vmax auto; transform: scale(1); }
+}
+
+:root[data-motion="petals"]::view-transition-image-pair(root) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='300'%3E%3Cg fill='%23e79ab5'%3E%3Cpath id='p' d='M0 24 Q-20 0 0 -8 Q16 -5 0 24' transform='translate(28 30) rotate(25)'/%3E%3Cellipse cx='161' cy='95' rx='6' ry='17' transform='rotate(-49 161 95)'/%3E%3Cellipse cx='51' cy='215' rx='4' ry='14' transform='rotate(50 51 215)' fill='%23ca7699'/%3E%3Cpath d='M175 260Q130 268 144 243Q153 232 175 260' fill='%23f8cada'/%3E%3C/g%3E%3C/svg%3E");
+  animation: drift 1.05s ease-in-out both;
+}
+:root[data-motion="petals"]::view-transition-old(root) {
+  animation-name: fall-away;
+}
+:root[data-motion="petals"]::view-transition-new(root) {
+  animation-name: land;
+}
+@keyframes drift {
+  to { background-position: 50px -80vh; }
+}
+@keyframes fall-away {
+  54%, 100% { transform: translateY(-110%) scale(.88); border-radius: 32px; }
+}
+@keyframes land {
+  0%, 46% { transform: translateY(110%) scale(.88); border-radius: 32px; }
+}
+
+:root[data-motion="layers"]::view-transition-old(root) {
+  animation-name: approach-page;
+}
+:root[data-motion="layers"]::view-transition-new(root) {
+  animation-name: into-page;
+}
+@keyframes approach-page {
+  to { transform: scale(2.5); filter: brightness(.5); }
+}
+@keyframes into-page {
+  from, 45% {
+    border-radius: 6vmin;
+    box-shadow: 0 0 0 12vmax #fff1f5, 0 0 0 27vmax #efbfce,
+      0 0 0 46vmax #d590aa, 0 0 0 70vmax #a55774;
+  }
+  from { transform: scale(0); }
+  45% { transform: scale(.25); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-motion]::view-transition-group(*),
+  :root[data-motion]::view-transition-image-pair(*),
+  :root[data-motion]::view-transition-old(*),
+  :root[data-motion]::view-transition-new(*) {
+    animation: none !important;
+  }
+}

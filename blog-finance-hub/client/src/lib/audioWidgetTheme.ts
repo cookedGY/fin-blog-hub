@@ -5,17 +5,26 @@ const styleId = "decodes-audio-theme";
 // The vendor renders into an open shadow root; document styles cannot reach it.
 // Use its semantic classes, rather than generated styled-component names.
 const widgetStyles = `
+/* The widget and its attribution belong after #root. Only playback floats. */
 :host([data-compact]) {
-  position: fixed !important;
-  inset: auto max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) auto !important;
+  display: block !important;
+  position: static !important;
   width: auto !important;
   height: auto !important;
-  z-index: 40 !important;
+  padding: 20px 76px max(24px, env(safe-area-inset-bottom)) !important;
+  background: #fff5f8 !important;
+  text-align: center;
 }
-:host([data-compact]) > :not(#decodes-playback) {
+:host([data-compact][data-decodes-theme="dark"]) {
+  background: #342631 !important;
+}
+:host([data-compact]) .audio-player-container {
   display: none !important;
 }
 #decodes-playback {
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) auto;
+  z-index: 40;
   display: grid;
   place-items: center;
   width: 50px;

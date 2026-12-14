@@ -4,9 +4,9 @@ import { Analytics } from "@vercel/analytics/react";
 import FlowerAnimation from "@/components/FlowerAnimation";
 import InteractiveCursor from "@/components/InteractiveCursor";
 import NotFound from "@/pages/NotFound";
-import { Globe } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
-import { Route, Switch, useLocation } from "wouter";
+import { usePageLocation } from "./lib/pageTransitions";
+import { lazy, Suspense } from "react";
+import { Route, Switch, Router as BrowserRouter } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -61,38 +61,15 @@ function Router() {
   );
 }
 
-function RouteLoadingScreen() {
-  const [location] = useLocation();
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    setIsLoading(true);
-    const timer = window.setTimeout(() => setIsLoading(false), 720);
-    return () => window.clearTimeout(timer);
-  }, [location]);
-
-  if (!isLoading) return null;
-
-  return (
-    <div className="route-loading-screen" aria-live="polite" aria-label="Loading page">
-      <div className="route-loading-card">
-        <Globe className="route-loading-emblem animate-spin-slow" />
-        <p>DECODING...</p>
-      </div>
-    </div>
-  );
-}
-
 function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light" switchable>
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <BrowserRouter hook={usePageLocation}><Router /></BrowserRouter>
           <FlowerAnimation layer="back" scope="site" />
           <FlowerAnimation layer="front" scope="site" />
-          <RouteLoadingScreen />
           <InteractiveCursor />
           <Analytics />
         </TooltipProvider>
