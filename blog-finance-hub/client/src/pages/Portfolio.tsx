@@ -1,3 +1,4 @@
+import LanguagePicker from "@/components/LanguagePicker";
 import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -153,6 +154,7 @@ export default function Portfolio() {
               </p>
             </div>
             <div className="portfolio-header-actions">
+              <LanguagePicker />
               <Link href="/">
                 <Button variant="outline" size="sm" className="gap-2">
                   <Home className="w-4 h-4" />

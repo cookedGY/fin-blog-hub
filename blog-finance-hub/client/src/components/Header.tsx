@@ -1,3 +1,4 @@
+import LanguagePicker from "@/components/LanguagePicker";
 import Sankofa from "./Sankofa";
 import { categoryLabel } from "@/lib/categoryLabel";
 import { useState, useEffect, useRef } from "react";
@@ -60,7 +61,7 @@ export default function Header() {
   return (
     <header className="nav">
       <div className="nav-inner container relative">
-        <Link href="/" className="nav-brand" onClick={closeNav}>
+        <Link href="/" className="nav-brand notranslate" onClick={closeNav}>
           <Sankofa className="nav-emblem" decorative />
           <span className="logo">
             <span className="logo-main">DeCodes Life</span>
@@ -68,7 +69,8 @@ export default function Header() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <LanguagePicker />
           {/* Desktop Search Trigger */}
           <button 
             onClick={toggleSearch}

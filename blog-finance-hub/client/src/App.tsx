@@ -1,3 +1,4 @@
+import { SiteTranslation } from "./components/LanguagePicker";
 import Opening from "./components/Opening";
 import SankofaCollection from "./pages/SankofaCollection";
 import { Toaster } from "@/components/ui/sonner";
@@ -90,7 +91,7 @@ function App() {
         <TooltipProvider>
           <Opening />
           <Toaster />
-          <BrowserRouter hook={usePageLocation}><Router /></BrowserRouter>
+          <BrowserRouter hook={usePageLocation}><SiteTranslation /><Router /></BrowserRouter>
           <FlowerAnimation layer="back" scope="site" />
           <FlowerAnimation layer="front" scope="site" />
           <InteractiveCursor />

@@ -7,4 +7,15 @@ let current=0,timer;const track=document.querySelector('.track'),win=document.qu
 function show(n){current=Math.max(0,Math.min(1,n));track.style.transform=`translateX(-${current*100}%)`;document.querySelector('#position').textContent=`${current+1} / 2`;document.querySelector('#slide-label').textContent=current?'Recent experience · Aon → MetLife':'Early foundations · J.P. Morgan Private Bank → PwC';document.querySelector('#previous').disabled=current===0;document.querySelector('#next').disabled=current===1;panels.forEach((p,i)=>p.inert=i!==current);dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===current)))}
 document.querySelector('#previous').onclick=()=>show(current-1);document.querySelector('#next').onclick=()=>show(current+1);dots.forEach((d,i)=>d.onclick=()=>show(i));win.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}};
 let target=null;win.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=win.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,n=x>.82?1:x<.18?0:null;if(n===target)return;target=n;clearTimeout(timer);if(n!==null&&n!==current&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setTimeout(()=>show(n),550)};win.onpointerleave=()=>{clearTimeout(timer);target=null};let start;win.addEventListener('touchstart',e=>start=e.changedTouches[0].clientX,{passive:true});win.addEventListener('touchend',e=>{let d=e.changedTouches[0].clientX-start;if(Math.abs(d)>60)show(current+(d<0?1:-1))},{passive:true});show(0);
+</script>
+<div id="journey-translation" class="notranslate" hidden></div>
+<script>
+if (window.parent !== window && document.cookie.includes('googtrans=')) {
+  window.translateJourney = () => {
+    new google.translate.TranslateElement({pageLanguage: 'en', autoDisplay: false}, 'journey-translation');
+  };
+  const translator = document.createElement('script');
+  translator.src = 'https://translate.google.com/translate_a/element.js?cb=translateJourney';
+  document.head.append(translator);
+}
 </script></body></html>

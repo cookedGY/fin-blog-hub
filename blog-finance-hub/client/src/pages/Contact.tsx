@@ -1,9 +1,6 @@
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Home, Mail, Linkedin, Twitter, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import Header from "@/components/Header";
+import Sankofa from "@/components/Sankofa";
+import { Mail, Linkedin, Twitter, CheckCircle, AlertCircle, Loader2, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 
@@ -40,233 +37,79 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.subject || !formData.message) return;
-    sendMessage.mutate(formData);
+    if (sendMessage.isPending) return;
+    const { name, email, subject, message } = formData;
+    if (!name.trim() || !subject.trim() || message.trim().length < 10) {
+      setErrorMessage("Please include a name, subject and at least 10 characters in your message.");
+      return;
+    }
+    sendMessage.mutate({ name: name.trim(), email, subject: subject.trim(), message: message.trim() });
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header Section */}
-      <section className="bg-gradient-to-b from-primary/5 to-transparent py-12 px-4">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-2">
-                Get in Touch
-              </h1>
-              <p className="text-lg text-muted-foreground font-medium">
-                Dekena Wade
-              </p>
+    <>
+      <Header />
+      <main className="contact-page">
+        <div className="contact-sheet">
+          <section className="contact-note">
+            <Sankofa className="contact-mark" decorative />
+            <p className="contact-kicker">Dekena Wade · Brooklyn, NY</p>
+            <h1>Get in touch</h1>
+            <p>Have a question about an article, a collaboration in mind or an invitation to speak? I’d love to hear from you.</p>
+            <a className="contact-email" href="mailto:dekena.wade@gmail.com">
+              <Mail size={18} /> dekena.wade@gmail.com
+            </a>
+            <div className="contact-social">
+              <a href="https://www.linkedin.com/in/dekenawade" target="_blank" rel="noopener noreferrer">
+                <Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} />
+              </a>
+              <a href="https://twitter.com/dekenawade" target="_blank" rel="noopener noreferrer">
+                <Twitter size={16} /> X / Twitter <ArrowUpRight size={14} />
+              </a>
             </div>
-            <Link href="/">
-              <Button variant="outline" size="sm" className="gap-2">
-                <Home className="w-4 h-4" />
-                Home
-              </Button>
-            </Link>
-          </div>
-          <p className="text-lg text-muted-foreground max-w-2xl">
-            Have a question, collaboration idea, or speaking opportunity? I'd love to hear from you.
-          </p>
+          </section>
+
+          <section className="contact-compose">
+            {submitted ? (
+              <div role="status">
+                <CheckCircle size={36} />
+                <h2>Message sent!</h2>
+                <p>Thanks for reaching out. I’ll get back to you within 2–3 business days.</p>
+                <button className="btn btn-primary mt-6" onClick={() => setSubmitted(false)}>Send another message</button>
+              </div>
+            ) : (
+              <>
+                <h2>Send me a message</h2>
+                <p>I usually reply within 2–3 business days.</p>
+                <form onSubmit={handleSubmit}>
+                  <fieldset disabled={sendMessage.isPending}>
+                    <label>Name
+                      <input name="name" autoComplete="name" required maxLength={100}
+                        value={formData.name} onChange={handleChange} />
+                    </label>
+                    <label>Email
+                      <input name="email" type="email" autoComplete="email" required
+                        value={formData.email} onChange={handleChange} />
+                    </label>
+                    <label>Subject
+                      <input name="subject" required maxLength={200}
+                        value={formData.subject} onChange={handleChange} />
+                    </label>
+                    <label>Message
+                      <textarea name="message" rows={5} required minLength={10} maxLength={5000}
+                        placeholder="Tell me a little more…" value={formData.message} onChange={handleChange} />
+                    </label>
+                  </fieldset>
+                  {errorMessage && <p role="alert"><AlertCircle size={18} />{errorMessage}</p>}
+                  <button type="submit" className="btn btn-primary" disabled={sendMessage.isPending}>
+                    {sendMessage.isPending ? <><Loader2 className="animate-spin" size={18} /> Sending…</> : <>Send message <ArrowUpRight size={18} /></>}
+                  </button>
+                </form>
+              </>
+            )}
+          </section>
         </div>
-      </section>
-
-      {/* Main Content */}
-      <div className="max-w-5xl mx-auto px-4 py-12">
-        <div className="grid gap-12 md:grid-cols-3">
-          {/* Contact Form */}
-          <div className="md:col-span-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>Send me a message</CardTitle>
-                <CardDescription>
-                  Fill out the form below and I'll get back to you as soon as possible.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {submitted ? (
-                  <div className="flex flex-col items-center justify-center py-12 text-center gap-4">
-                    <CheckCircle className="w-14 h-14 text-primary" />
-                    <h3 className="text-xl font-serif font-bold text-foreground">Message sent!</h3>
-                    <p className="text-muted-foreground max-w-sm">
-                      Thanks for reaching out. I'll get back to you within 2–3 business days.
-                    </p>
-                    <Button
-                      variant="outline"
-                      className="mt-2"
-                      onClick={() => setSubmitted(false)}
-                    >
-                      Send another message
-                    </Button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-                    <div className="space-y-2">
-                      <label htmlFor="name" className="text-sm font-medium text-foreground">
-                        Name
-                      </label>
-                      <Input
-                        id="name"
-                        name="name"
-                        type="text"
-                        placeholder="Your name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        disabled={sendMessage.isPending}
-                        className="bg-background"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label htmlFor="email" className="text-sm font-medium text-foreground">
-                        Email
-                      </label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        placeholder="your@email.com"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        disabled={sendMessage.isPending}
-                        className="bg-background"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label htmlFor="subject" className="text-sm font-medium text-foreground">
-                        Subject
-                      </label>
-                      <Input
-                        id="subject"
-                        name="subject"
-                        type="text"
-                        placeholder="What's this about?"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        required
-                        disabled={sendMessage.isPending}
-                        className="bg-background"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label htmlFor="message" className="text-sm font-medium text-foreground">
-                        Message
-                      </label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        placeholder="Tell me more..."
-                        value={formData.message}
-                        onChange={handleChange}
-                        required
-                        rows={6}
-                        disabled={sendMessage.isPending}
-                        className="bg-background resize-none"
-                      />
-                    </div>
-
-                    {errorMessage && (
-                      <div className="flex items-start gap-3 p-4 rounded-lg bg-destructive/10 border border-destructive/20">
-                        <AlertCircle className="w-5 h-5 text-destructive mt-0.5 shrink-0" />
-                        <p className="text-sm text-destructive">{errorMessage}</p>
-                      </div>
-                    )}
-
-                    <Button
-                      type="submit"
-                      size="lg"
-                      className="w-full"
-                      disabled={sendMessage.isPending || !formData.name || !formData.email || !formData.subject || !formData.message}
-                    >
-                      {sendMessage.isPending ? (
-                        <>
-                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                          Sending…
-                        </>
-                      ) : (
-                        "Send Message"
-                      )}
-                    </Button>
-                  </form>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Contact Info */}
-          <div className="space-y-6">
-            {/* Email */}
-            <Card>
-              <CardHeader>
-                <div className="flex items-center gap-2 mb-2">
-                  <Mail className="w-5 h-5 text-primary" />
-                  <CardTitle className="text-lg">Email</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  For general inquiries and collaboration opportunities:
-                </p>
-                <a
-                  href="mailto:dekena.wade@gmail.com"
-                  className="text-primary hover:underline font-medium text-sm"
-                >
-                  dekena.wade@gmail.com
-                </a>
-              </CardContent>
-            </Card>
-
-            {/* Social Links */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Connect</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <a
-                  href="https://www.linkedin.com/in/dekenawade"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-lg border border-border hover:bg-muted transition-colors"
-                >
-                  <Linkedin className="w-5 h-5 text-primary" />
-                  <div>
-                    <p className="text-sm font-medium text-foreground">LinkedIn</p>
-                    <p className="text-xs text-muted-foreground">@dekena-wade</p>
-                  </div>
-                </a>
-                <a
-                  href="https://twitter.com/dekenawade"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-lg border border-border hover:bg-muted transition-colors"
-                >
-                  <Twitter className="w-5 h-5 text-primary" />
-                  <div>
-                    <p className="text-sm font-medium text-foreground">Twitter</p>
-                    <p className="text-xs text-muted-foreground">@dekenawade</p>
-                  </div>
-                </a>
-              </CardContent>
-            </Card>
-
-            {/* Response Time */}
-            <Card className="bg-muted/30">
-              <CardHeader>
-                <CardTitle className="text-lg">Response Time</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  I typically respond to inquiries within 2–3 business days. Thank you for your patience!
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
-    </div>
+      </main>
+    </>
   );
 }

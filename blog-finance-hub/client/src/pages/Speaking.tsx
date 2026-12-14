@@ -1,3 +1,4 @@
+import LanguagePicker from "@/components/LanguagePicker";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -49,12 +50,15 @@ export default function Speaking() {
                 Dekena Wade
               </p>
             </div>
-            <Link href="/">
-              <Button variant="outline" size="sm" className="gap-2">
-                <Home className="w-4 h-4" />
-                Home
-              </Button>
-            </Link>
+            <div className="flex flex-col items-center gap-2">
+              <LanguagePicker />
+              <Link href="/">
+                <Button variant="outline" size="sm" className="gap-2">
+                  <Home className="w-4 h-4" />
+                  Home
+                </Button>
+              </Link>
+            </div>
           </div>
           <p className="text-lg text-muted-foreground max-w-2xl">
             Presentations, podcast appearances, and media features exploring finance, career development, and personal growth.

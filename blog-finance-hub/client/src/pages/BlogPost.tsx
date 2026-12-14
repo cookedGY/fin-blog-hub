@@ -1,3 +1,5 @@
+import { storyQuotes } from "@/data/storyQuotes";
+import { PanelRight } from "lucide-react";
 import { essays } from "./SankofaCollection";
 import { categoryLabel } from "@/lib/categoryLabel";
 import { useEffect, useMemo, useState } from "react";
@@ -86,9 +88,11 @@ export default function BlogPost() {
   const slug = params?.slug;
   const post = slug ? POSTS[slug] : null;
 
+  const [expanded, setExpanded] = useState(() => window.matchMedia("(min-width: 901px)").matches);
   const essayIndex = essays.findIndex(essay => essay.slug === slug);
   const essay = essays[essayIndex];
   const companion = essays[1 - essayIndex];
+  const quote = essay?.quote ?? (post && storyQuotes[post.slug]);
   const canonicalUrl = post ? `https://decodes.space/post/${post.slug}` : "";
 
   // Preserve section links when opening an article directly or reloading it.
@@ -158,22 +162,21 @@ export default function BlogPost() {
         {/* ── EDITORIAL HEADER ── */}
         <div className="editorial-header-wrap">
           <div className="editorial-header container">
+            <Link href={essay ? "/sankofa" : "/"} className="editorial-back">
+              {essay ? "← Collection" : "← All Posts"}
+            </Link>
+            <h1 className="editorial-title">{post.title}</h1>
             <div className="editorial-header-meta">
-              <Link href={essay ? "/sankofa" : "/"} className="editorial-back">
-                {essay ? "← Collection" : "← All Posts"}
-              </Link>
-              <span className="editorial-meta-sep">·</span>
               <span className="editorial-category">{categoryLabel(post.tag)}</span>
               <span className="editorial-meta-sep">·</span>
               <span className="editorial-date">{post.date}</span>
-              <span className="editorial-meta-sep">·</span>
-              <span className="editorial-byline">By Dekena Wade</span>
+              <span className="editorial-meta-sep meta-break" aria-hidden="true">·</span>
+              <span className="editorial-byline">By <span translate="no">Dekena Wade</span></span>
               <span className="editorial-meta-sep">·</span>
               <span className="editorial-reading-time">
                 <ReadingTime content={post.content} />
               </span>
             </div>
-            <h1 className="editorial-title">{post.title}</h1>
             {post.description && (
               <p className="editorial-subtitle">{post.description}</p>
             )}
@@ -187,13 +190,35 @@ export default function BlogPost() {
           </div>
         </div>
 
-        {/* ── ARTICLE BODY + SIDEBAR ── */}
+
         <div className="editorial-body-wrap container">
-          <div className="editorial-layout">
+          <div className={expanded ? "editorial-layout" : "story-column"}>
+            <aside className="story-sidebar">
+              <button type="button" title="Article details" aria-controls="story-details" aria-expanded={expanded}
+                onClick={() => setExpanded(value => !value)}>
+                <PanelRight size={17} aria-hidden="true" />
+                <span>Article details</span>
+                <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+              </button>
+              <div id="story-details" hidden={!expanded}>
+                {quote && <blockquote>“{quote}”</blockquote>}
+                <Link href="/portfolio" className="story-author" translate="no">Dekena Wade</Link>
+                {post.seoKeywords?.length ? (
+                  <div className="story-topics">
+                    <span>Tags</span>
+                    <ul>{post.seoKeywords.map(topic => <li key={topic}>{topic}</li>)}</ul>
+                  </div>
+                ) : null}
+                {essay && (
+                  <Link href={`/post/${companion.slug}`} className="story-companion">
+                    {essayIndex === 0 ? "Read the second essay →" : "← Read the first essay"}
+                  </Link>
+                )}
+              </div>
+            </aside>
 
             {/* Main content column */}
             <article className="editorial-article">
-              {essay && <blockquote className="mobile-excerpt">“{essay.quote}”</blockquote>}
               {post.thumbnail && (
                 <div className="editorial-hero-img">
                   <img src={post.thumbnail} alt={post.title} />
@@ -203,91 +228,19 @@ export default function BlogPost() {
                 {post.content}
               </div>
             </article>
-
-            {/* Sidebar */}
-            <aside className="editorial-sidebar">
-              <div className="editorial-sidebar-inner">
-
-                {essay && (
-                  <div className="essay-excerpt">
-                    <div className="sidebar-label">Opinion · 0{essayIndex + 1}</div>
-                    <blockquote>“{essay.quote}”</blockquote>
-                    <Link href={`/post/${companion.slug}`}>
-                      {essayIndex === 0 ? "Read the second essay →" : "← Read the first essay"}
-                    </Link>
-                  </div>
-                )}
-                {/* Category + tags */}
-                <div className="sidebar-block">
-                  <div className="sidebar-label">Category</div>
-                  <div className="sidebar-value">{categoryLabel(post.tag)}</div>
-                </div>
-
-                {post.seoKeywords && post.seoKeywords.length > 0 && (
-                  <div className="sidebar-block">
-                    <div className="sidebar-label">Tags</div>
-                    <div className="sidebar-tags">
-                      {post.seoKeywords.slice(0, 5).map((kw: string) => (
-                        <span key={kw} className="sidebar-tag">{kw}</span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="sidebar-block">
-                  <div className="sidebar-label">Published</div>
-                  <div className="sidebar-value">{post.date}</div>
-                </div>
-
-                <div className="sidebar-block">
-                  <div className="sidebar-label">Reading time</div>
-                  <div className="sidebar-value">
-                    <ReadingTime content={post.content} />
-                  </div>
-                </div>
-
-                <div className="sidebar-block">
-                  <div className="sidebar-label">Author</div>
-                  <div className="sidebar-value">Dekena Wade</div>
-                  <div className="sidebar-author-sub">Risk, business & technology · Brooklyn</div>
-                </div>
-
-                {/* Share */}
-                <div id="essay-share" className="sidebar-block sidebar-share">
-                  <div className="sidebar-label">Share</div>
-                  <div className="sidebar-share-links">
-                    <a
-                      href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`https://finbloghub.space/post/${post.slug}`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sidebar-share-btn"
-                    >
-                      𝕏 Twitter
-                    </a>
-                    <a
-                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://finbloghub.space/post/${post.slug}`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sidebar-share-btn"
-                    >
-                      in LinkedIn
-                    </a>
-                  </div>
-                </div>
-
-              </div>
-            </aside>
           </div>
         </div>
 
         </div>
         {/* Below-article components */}
         <div className="editorial-below container">
-          <SocialShareButtons
-            title={post.title}
-            url={typeof window !== 'undefined' ? window.location.href : ''}
-            description={post.seoDescription || post.description}
-          />
+          <div id="essay-share">
+            <SocialShareButtons
+              title={post.title}
+              url={canonicalUrl}
+              description={post.seoDescription || post.description}
+            />
+          </div>
           <AuthorBio />
           <RelatedPosts currentSlug={post.slug} currentCategory={categoryLabel(post.tag)} />
           <NewsletterSignup source="blog-post" />
