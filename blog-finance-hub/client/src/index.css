@@ -2493,7 +2493,7 @@
   background: linear-gradient(155deg, #fff5f8df, #f5cada9c);
 }
 
-.portfolio-intro-card, .about-text, .about-card {
+.about-text, .about-card {
   border: 1px solid #bc758d40;
   border-radius: 30px;
   background: #fff7faf5;
@@ -2502,7 +2502,56 @@
   box-shadow: 0 12px 34px #66213e0e;
   line-height: 1.65;
 }
-.portfolio-intro-card p + p { margin-top: 1rem; }
+
+.portfolio-intro-card {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 42px 46px;
+  border: 1px solid #fffc;
+  border-radius: 30px;
+  background: linear-gradient(108deg, #ffe0eadd, #fff9f6ed 70%);
+  box-shadow: 0 12px 32px #69364912;
+  color: #392831;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.portfolio-intro-card h2 {
+  margin-bottom: 1rem;
+  font: 600 3.25rem/1 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -.035em;
+  color: #693046;
+}
+
+.portfolio-intro-card div p {
+  font: 500 1.5625rem/1.25 "Cormorant Garamond", serif;
+  color: #572c40;
+}
+
+.portfolio-intro-card > p {
+  padding: 12px 0 12px 40px;
+  border-left: 1px solid #b9788a88;
+}
+
+.dark .portfolio-intro-card :is(h2, p) { color: #ffe0eb; }
+
+@media (max-width: 800px) {
+  .portfolio-intro-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 26px;
+  }
+  .portfolio-intro-card h2 { font-size: 2.5rem; }
+  .portfolio-intro-card div p { font-size: 1.4375rem; }
+  .portfolio-intro-card > p {
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px solid #b9788a88;
+  }
+}
+
 .portfolio-hero h1, .about-text h2, .about-card h3 {
   color: #633448;
   background: none;

@@ -161,12 +161,15 @@ export default function Portfolio() {
               </Link>
             </div>
           </div>
-          <div className="portfolio-intro-card text-lg max-w-3xl">
-            <p>
-              Hi, I’m De. I’m a Guyanese American based in Brooklyn. Before I worked
-              at a bank, I was helping my neighbors in East Flatbush decide how to
-              spend public money.
-            </p>
+          <div className="portfolio-intro-card">
+            <div>
+              <h2>Hi, I’m De.</h2>
+              <p>
+                I’m a Guyanese American based in Brooklyn. Before I worked
+                at a bank, I was helping my neighbors in East Flatbush decide how to
+                spend public money.
+              </p>
+            </div>
             <p>
               My early exposure to grassroots organizing and local government still
               shapes how I read a financial report. When a company announces a cost
