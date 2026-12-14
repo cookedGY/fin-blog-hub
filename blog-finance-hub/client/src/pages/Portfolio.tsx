@@ -183,12 +183,12 @@ export default function Portfolio() {
 
       <section className="portfolio-experience-section px-4">
         <div className="max-w-5xl mx-auto">
-          <div className="section-header portfolio-section-header">
+          <div className="portfolio-section-header">
             <h2>Experience Snapshot</h2>
             <p>From participatory budgeting in Brooklyn to finance, insurance, consulting and AI.</p>
           </div>
-          <div className="experience-grid">
-            <article className="experience-card civic-experience" aria-labelledby="civic-title">
+          <div className="experience-card">
+            <article className="civic-experience" aria-labelledby="civic-title">
               <div>
                 <p>Public policy · Brooklyn, NY</p>
                 <h3 id="civic-title">From East Flatbush to City Hall</h3>
@@ -209,10 +209,13 @@ export default function Portfolio() {
                 </section>
               </div>
             </article>
-            {experienceHighlights.map((item) => (
-              <article key={item.title} className="experience-card">
-                <p>{item.subtitle}</p>
-                <h3>{item.title}</h3>
+            {experienceHighlights.map((item, index) => (
+              <article key={item.title} className="experience-entry">
+                <div>
+                  <i aria-hidden="true">{String(index + 1).padStart(2, "0")}</i>
+                  <h3>{item.title}</h3>
+                  <p>{item.subtitle}</p>
+                </div>
                 <span>{item.description}</span>
               </article>
             ))}

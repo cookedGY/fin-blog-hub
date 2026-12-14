@@ -2564,90 +2564,113 @@
   border-radius: 20px;
 }
 .portfolio-experience-section {
-  padding-block: 2.5rem 3rem;
-  background: #ffedf2ad;
+  padding-block: 36px 52px;
+  background: #fae8edbf;
 }
-.portfolio-section-header {
-  margin-bottom: 1.6rem;
-  background: #fff7faed;
-  border-radius: 26px;
+
+.portfolio-section-header { margin-bottom: 23px; }
+.portfolio-section-header h2 {
+  font: 600 clamp(33px, 4vw, 44px)/1.15 "Cormorant Garamond", serif;
+  letter-spacing: -.025em;
+  color: #592b3d;
+  margin-bottom: 6px;
 }
-.portfolio-page .text-muted-foreground, .portfolio-section-header p,
-.experience-card span, .about-body { color: #564450; }
-.portfolio-page .text-rose-700, .experience-card p { color: #77354e; }
-.dark .portfolio-page :is(.text-muted-foreground, .experience-card span, .section-header p),
+.portfolio-section-header p { font-size: .9375rem; color: #543943; }
+
+.portfolio-page .text-muted-foreground, .about-body { color: #564450; }
+.portfolio-page .text-rose-700, .civic-experience p { color: #77354e; }
+.dark .portfolio-page :is(.text-muted-foreground, .experience-card span, .portfolio-section-header p),
 .dark .about-body { color: #eddee5; }
-.dark :is(.portfolio-hero h1, .about-text h2, .about-card h3, .experience-card p, .portfolio-pane .text-rose-700) {
+.dark :is(.portfolio-hero h1, .about-text h2, .about-card h3, .experience-card p, .experience-entry i, .portfolio-pane .text-rose-700) {
   color: #ffc6d9;
 }
 .dark .about-text { background: #302631; color: #fff5fa; }
-
-.experience-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 720px) {
-  .experience-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1040px) {
-  .experience-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+.dark .portfolio-section-header h2, .dark .experience-card h3 { color: #fff0f5; }
+.dark .civic-experience { background: linear-gradient(100deg, #532d41, #392434); }
 
 .experience-card {
-  min-height: 12rem;
-  border: 1px solid rgba(255, 255, 255, 0.66);
-  border-radius: 28px;
-  background: #fff8fbef;
-  box-shadow: 0 18px 38px rgba(15, 118, 110, 0.08);
-  padding: 1.2rem;
-  backdrop-filter: blur(12px) saturate(1.1);
-  -webkit-backdrop-filter: blur(12px) saturate(1.1);
-}
-
-.experience-card p {
-  margin: 0 0 0.55rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  --gutter: 36px;
+  border: 1px solid white;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fffbf9f5;
+  box-shadow: 0 14px 28px #77364e0b;
+  color: #39252e;
 }
 
 .experience-card h3 {
-  margin: 0 0 0.7rem;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.55rem;
-  line-height: 1.05;
+  font: 600 1.75rem/1.02 "Cormorant Garamond", serif;
+  color: #582a40;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
 }
 
-.experience-card span {
-  font-size: 0.92rem;
-  line-height: 1.55;
+.experience-entry, .civic-experience {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 30px;
 }
+
+.experience-entry {
+  align-items: center;
+  padding-block: 25px;
+  margin-inline: var(--gutter);
+  border-top: 1px solid #85445830;
+}
+.dark .experience-entry { border-color: #f5bdce40; }
+.experience-entry > div {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: baseline;
+}
+.experience-entry i {
+  font: italic 500 1.375rem "Cormorant Garamond", serif;
+  color: #98506a;
+}
+.experience-entry p {
+  grid-column: 2;
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 1.44;
+  color: #82435b;
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+.experience-entry span {
+  font-size: .90625rem;
+  line-height: 1.62;
+  color: #503f47;
+  text-wrap: pretty;
+}
+.experience-entry:last-child h3 { font-size: 1.4375rem; line-height: 1.1; }
 
 .civic-experience {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: 1.5rem;
-  padding: clamp(1.4rem, 4vw, 2.25rem);
-  background: linear-gradient(120deg, #ffe5eeed, #fff8fbf5 55%);
+  background: linear-gradient(100deg, #f7cfdcaa, #fff1f597);
+  padding: 32px var(--gutter);
 }
-
-@media (min-width: 800px) {
-  .civic-experience { grid-template-columns: 1fr 2fr; }
+.civic-experience p {
+  margin-bottom: .55rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .105em;
+  text-transform: uppercase;
 }
-
 .civic-experience h3 {
-  font-size: 2.1rem;
+  font-size: 2.125rem;
+  margin-bottom: .7rem;
   text-wrap: balance;
 }
+.civic-experience span { font-size: .875rem; line-height: 1.55; color: #564450; }
 
-.civic-experience h4 { font-weight: 600; margin-bottom: .35rem; }
+@media (max-width: 760px) {
+  .experience-card { --gutter: 22px; }
+  .experience-entry, .civic-experience { grid-template-columns: 1fr; gap: 16px; }
+  .experience-entry { padding-block: 21px; }
+  .civic-experience { padding-block: 22px; }
+  .civic-experience h3 { font-size: 1.8125rem; }
+}
+
+.civic-experience h4 { font-size: .9375rem; font-weight: 600; margin-bottom: .35rem; }
 .civic-experience section + section {
   margin-top: 1.2rem;
   border-top: 1px solid #bc758d66;
