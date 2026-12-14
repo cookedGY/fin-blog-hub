@@ -5,6 +5,16 @@
  */
 
 export const relatedPostsMap: Record<string, string[]> = {
+  "yeah-i-was-short-sighted": [
+    "politics-of-emerging-technology",
+    "cyberwar-critical-infrastructure-ai-governance",
+    "growing-pains-of-technical-advancements",
+  ],
+  "politics-of-emerging-technology": [
+    "yeah-i-was-short-sighted",
+    "the-great-tech-deinvestment",
+    "safety-nets-middle-class",
+  ],
   "the-great-tech-deinvestment": [
     "growing-pains-of-technical-advancements",
     "ai-environmental-discrimination",
