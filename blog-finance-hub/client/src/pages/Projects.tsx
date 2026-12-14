@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Helmet } from "react-helmet";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -77,9 +78,9 @@ export default function Projects() {
                   Retrieval-Augmented Generation system for querying corporate financial reports with semantic search capabilities.
                 </p>
                 <div className="flex gap-4">
-                  <a href="/projects/rag" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
+                  <Link href="/projects/rag" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
                     <ExternalLink size={16} /> Explore
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -91,9 +92,9 @@ export default function Projects() {
                   Real-time detection of financial distress signals using machine learning on 10-K filings.
                 </p>
                 <div className="flex gap-4">
-                  <a href="/projects/anomaly" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
+                  <Link href="/projects/anomaly" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
                     <ExternalLink size={16} /> Explore
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -105,9 +106,9 @@ export default function Projects() {
                   Score and evaluate AI responses for accuracy, hallucination risk, and reasoning quality.
                 </p>
                 <div className="flex gap-4">
-                  <a href="/projects/llm-evaluation" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
+                  <Link href="/projects/llm-evaluation" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
                     <ExternalLink size={16} /> Explore
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -119,9 +120,9 @@ export default function Projects() {
                   Real-time monitoring system for detecting AI model risks, hallucinations, biases, and jailbreaks.
                 </p>
                 <div className="flex gap-4">
-                  <a href="/projects/risk-tracker" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
+                  <Link href="/projects/risk-tracker" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
                     <ExternalLink size={16} /> Explore
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -133,9 +134,9 @@ export default function Projects() {
                   Real-time monitoring dashboard for AI workflow execution with step-level metrics and cost analysis.
                 </p>
                 <div className="flex gap-4">
-                  <a href="/projects/workflow-observability" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
+                  <Link href="/projects/workflow-observability" className="btn btn-outline text-sm py-2 px-4 flex items-center gap-2">
                     <ExternalLink size={16} /> Explore
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { syncAudioWidgetTheme } from "@/lib/audioWidgetTheme";
+import { connectAudioWidget } from "@/lib/audioWidgetTheme";
 
 type Theme = "light" | "dark";
 
@@ -51,7 +51,7 @@ export function ThemeProvider({
     }
   }, [theme, switchable]);
 
-  useEffect(() => syncAudioWidgetTheme(theme), [theme]);
+  useEffect(connectAudioWidget, []);
 
   const toggleTheme = switchable
     ? () => {

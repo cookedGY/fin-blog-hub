@@ -1,0 +1,95 @@
+/* The embed owns its credit. Only the separate DeCodes controls float. */
+#root { min-height: 100dvh; }
+#music-footer:not(:has([data-show-player])) { contain: layout; }
+#music-footer .commonninja_component {
+  position: static !important;
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  text-align: center;
+}
+#music-footer:has([data-compact]) {
+  background: #fff5f8;
+  padding: 20px 16px calc(76px + env(safe-area-inset-bottom));
+}
+.dark #music-footer:has([data-compact]) { background: #342631; }
+#music-footer a:is([href*="commoninja.com"], [href*="commonninja.com"]) { position: static !important; }
+
+#decodes-controls {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) auto;
+  z-index: 40;
+}
+#decodes-controls button {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 1px solid #96476040;
+  border-radius: 50%;
+  background: #ffedf4e8;
+  backdrop-filter: blur(14px);
+  color: #693546;
+  box-shadow: 0 3px 12px #5224370d;
+  cursor: pointer;
+}
+.dark #decodes-controls button {
+  background: #553043dc;
+  color: #ffcade;
+  border-color: #ffcade66;
+}
+#decodes-controls button:hover { filter: brightness(1.1); }
+#decodes-controls button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+#decodes-controls svg { display: block; width: 21px; height: 21px; fill: currentColor; }
+#decodes-controls [data-muted] .waves,
+#decodes-controls :not([data-muted]) > svg > .cross { display: none; }
+#decodes-level {
+  display: flex;
+  position: absolute;
+  flex-direction: column-reverse;
+  right: -5px;
+  bottom: 58px;
+  padding: 5px 5px 14px;
+  transform-origin: bottom;
+  transition: transform 180ms ease, opacity 160ms ease, visibility 180ms;
+  align-items: center;
+  gap: 10px;
+  background: #fff5f8;
+  border-radius: 32px;
+  box-shadow: 0 4px 20px #40202d30;
+}
+.dark #decodes-level { background: #342631; }
+#decodes-level[inert] {
+  visibility: hidden;
+  transform: translateY(6px) scale(.8, .1);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  #decodes-level { transition: none; }
+}
+#decodes-level input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 44px;
+  height: clamp(60px, 18dvh, 120px);
+  margin: 0;
+  accent-color: #974260;
+  cursor: pointer;
+  touch-action: none;
+}
+#decodes-playback::before {
+  content: "";
+  width: 14px;
+  height: 16px;
+  background: currentColor;
+  transform: translateX(2px);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#decodes-playback[data-playing]::before {
+  transform: none;
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
+.dark #decodes-level input { accent-color: #ff9acb; }

@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { categoryLabel } from "@/lib/categoryLabel";
 import { Link } from "wouter";
 import { Helmet } from "react-helmet";
@@ -15,6 +16,11 @@ const learningSkills: Array<{ name: string; focus: string; Icon: LucideIcon }> =
 ];
 
 export default function Home() {
+  useLayoutEffect(() => {
+    const section = window.location.hash.slice(1);
+    if (section) document.getElementById(section)?.scrollIntoView();
+  }, []);
+
   const sortedPosts = Object.values(POSTS).sort((a, b) => {
     const dateA = new Date(a.date).getTime();
     const dateB = new Date(b.date).getTime();
@@ -62,7 +68,7 @@ export default function Home() {
             <h1>Making sense of risk, systems, and everyday life.</h1>
             <p className="hero-subtitle">Hi, I'm De — asking questions, connecting ideas, and sharing what I notice.</p>
             <p className="hero-sub">
-              Exploring the intersection of finance, technology, public policy, and the human consequences of institutional decisions.
+              I studied finance and worked in insurance and AI. Lately, I keep coming back to public policy. When a company says a new tool saved it money, I want to know what changed for the people doing the work.
             </p>
             <div className="hero-actions">
               <a href="#latest" className="btn btn-primary">Read the latest</a>
@@ -82,6 +88,37 @@ export default function Home() {
         </section>
       </div>
 
+      <section className="sankofa container" aria-labelledby="sankofa-title" id="policy">
+        <svg viewBox="0 0 160 160" className="sankofa-bird" role="img"
+          aria-label="Sankofa bird stepping forward with its head turned back to retrieve an egg">
+          <circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" opacity=".35" />
+          <circle cx="80" cy="80" r="70" fill="none" stroke="currentColor" strokeDasharray="1 6" />
+          <g stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M77 104l-14 23h15m11-23 12 19h16" />
+            <path d="M48 88Q23 81 23 60q20 4 33 19M49 94Q27 96 20 82l24 3" />
+            <path d="M108 93C151 49 107 16 75 41" strokeWidth="12" />
+          </g>
+          <g fill="currentColor">
+            <path d="M35 80Q63 63 87 69Q113 78 126 65Q118 109 85 112Q52 113 35 80Z" />
+            <ellipse cx="73" cy="42" rx="16" ry="12" />
+            <path d="M63 39L42 53L65 49Z" />
+          </g>
+          <circle cx="68" cy="40" r="2.7" fill="var(--sankofa-gold)" />
+          <ellipse cx="45" cy="60" rx="7" ry="9" fill="var(--sankofa-gold)" />
+          <path d="M51 82Q76 66 100 89Q85 112 51 82ZM65 83l22 7"
+            fill="none" stroke="var(--sankofa-gold)" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+        <div>
+          <p className="learning-kicker">Sankofa · Public policy</p>
+          <h2 id="sankofa-title">A question I brought back from City Hall</h2>
+          <p>Sankofa is an Akan idea often translated as “go back and get it.” For me, it’s a question I first asked around City Hall and found myself asking again while working in AI. When a decision changes someone’s day-to-day life, how early do they get a say?</p>
+          <nav aria-label="Read my policy essays">
+            <Link href="/post/safety-nets-middle-class">Why I argued for safety nets →</Link>
+            <Link href="/post/the-great-tech-deinvestment">The Great Tech Deinvestment →</Link>
+          </nav>
+        </div>
+      </section>
+
       {/* LEARNING PROGRESS SECTION */}
       <section className="section learning-section" id="learning">
         <div className="container learning-grid">
@@ -92,19 +129,19 @@ export default function Home() {
               My current focus is enterprise systems modernization: how mature firms update legacy applications, connect data and workflows, and introduce AI while keeping everyday operations running.
             </p>
             <p style={{ marginTop: "16px" }}>Building and troubleshooting smaller applications gives me a starting point. I’m now exploring the data access, system administration, testing, and governance needed at enterprise scale.</p>
-            <a href="/journey.html" className="btn btn-ghost learning-cta">
+            <Link href="/journey" className="btn btn-ghost learning-cta">
               Follow my learning journey
-            </a>
+            </Link>
           </div>
 
           <div className="learning-panel" aria-label="Current learning topics">
             <div className="learning-panel-header">
               <span>Where my learning is heading</span>
-              <a href="/journey.html">See my journey →</a>
+              <Link href="/journey">See my journey →</Link>
             </div>
             <div className="learning-skill-grid">
               {learningSkills.map(({ name, focus, Icon }) => (
-                <a key={name} href="/journey.html" className="learning-row">
+                <Link key={name} href="/journey" className="learning-row">
                   <div className="learning-skill-title">
                     <span className="learning-icon" aria-hidden="true">
                       <Icon size={16} strokeWidth={1.8} />
@@ -112,7 +149,7 @@ export default function Home() {
                     <span>{name}</span>
                   </div>
                   <p>{focus}</p>
-                </a>
+                </Link>
               ))}
             </div>
           </div>

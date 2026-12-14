@@ -6,7 +6,7 @@ import InteractiveCursor from "@/components/InteractiveCursor";
 import NotFound from "@/pages/NotFound";
 import { usePageLocation } from "./lib/pageTransitions";
 import { lazy, Suspense } from "react";
-import { Route, Switch, Router as BrowserRouter } from "wouter";
+import { Route, Switch, Router as BrowserRouter, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -35,6 +35,24 @@ function IomegaRoute() {
 function StudioRoute() {
   return <Suspense fallback={<p role="status" className="container py-12">Loading Studio…</p>}><Studio /></Suspense>;
 }
+// Preserve the standalone journey and its slide controls without unloading the music.
+function Journey() {
+  const [, navigate] = useLocation();
+  return (
+    <iframe title="My learning journey" src="/journey.html" className="w-full h-dvh block border-0"
+      onLoad={({ currentTarget }) => {
+        currentTarget.contentDocument?.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach(link => {
+          link.onclick = event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            navigate(link.pathname + link.hash);
+          };
+        });
+      }}
+    />
+  );
+}
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -43,6 +61,7 @@ function Router() {
       <Route path="/studio/:mode/published/:id" component={StudioRoute} />
       <Route path="/studio" component={StudioRoute} />
       <Route path="/case-studies/iomega" nest component={IomegaRoute} />
+      <Route path="/journey" component={Journey} />
       <Route path="/projects" component={Projects} />
       <Route path="/portfolio" component={Portfolio} />
       <Route path="/speaking" component={Speaking} />

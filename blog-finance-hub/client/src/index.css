@@ -2982,3 +2982,27 @@
 @media (prefers-reduced-motion: no-preference) {
   .btn:active, .theme-toggle:active { scale: 0.96 0.91; }
 }
+
+section[id] { scroll-margin-top: 6rem; }
+.sankofa {
+  --sankofa-gold: #eeb953;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+  color: #58263c;
+  background: #fff6f9ed;
+  border-radius: 32px;
+  padding-inline: clamp(1.4rem, 5vw, 4rem);
+  margin-bottom: 2rem;
+}
+.sankofa-bird { width: clamp(122px, 16vw, 184px); flex: none; }
+.sankofa h2 { font: 600 clamp(1.65rem, 3vw, 2.35rem)/1.14 "Cormorant Garamond", serif; margin: .4rem 0 .8rem; }
+.sankofa p { max-width: 68ch; line-height: 1.65; }
+.sankofa nav { display: flex; gap: .75rem 2rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.sankofa a { text-decoration: underline; text-underline-offset: 4px; font-size: .94rem; }
+.dark .sankofa { background: #342631; color: #ffe0eb; --sankofa-gold: #a86720; }
+@media (max-width: 660px) {
+  .sankofa { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .sankofa-bird { width: 92px; }
+}

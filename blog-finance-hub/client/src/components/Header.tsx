@@ -12,6 +12,8 @@ export default function Header() {
   const [searchResults, setSearchResults] = useState<typeof POSTS[string][]>([]);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [location] = useLocation();
+  // Native fragments scroll on Home. From other pages, keep the audio player mounted.
+  const SectionLink = location === "/" ? "a" : Link;
   const { theme, toggleTheme, switchable } = useTheme();
 
   const toggleNav = () => {
@@ -94,14 +96,14 @@ export default function Header() {
         </div>
 
         <nav className={`nav-links ${isNavOpen ? 'nav-open' : ''}`} id="navLinks">
-          <a href="/#finance" onClick={closeNav}>De's Takes</a>
-          <a href="/#global" onClick={closeNav}>Global De</a>
+          <SectionLink href="/#finance" onClick={closeNav}>De's Takes</SectionLink>
+          <SectionLink href="/#global" onClick={closeNav}>Global De</SectionLink>
           <Link href="/portfolio" onClick={closeNav}>About Me</Link>
           <Link href="/speaking" onClick={closeNav}>Speaking</Link>
           <Link href="/contact" onClick={closeNav}>Contact</Link>
-          <a href="/#life" onClick={closeNav}>Life & Growth</a>
-          <a href="/#fun" onClick={closeNav}>Fun Stuff</a>
-          <a href="/#about" onClick={closeNav}>About</a>
+          <SectionLink href="/#life" onClick={closeNav}>Life & Growth</SectionLink>
+          <SectionLink href="/#fun" onClick={closeNav}>Fun Stuff</SectionLink>
+          <SectionLink href="/#about" onClick={closeNav}>About</SectionLink>
           
           {/* Mobile Search Trigger inside menu */}
           <button 
