@@ -163,18 +163,16 @@ export default function Portfolio() {
           </div>
           <div className="portfolio-intro-card text-lg max-w-3xl">
             <p>
-              Hi, I’m De. I’m a Guyanese American based in Brooklyn. I studied finance,
-              and I have a habit of getting curious about the people behind the numbers.
+              Hi, I’m De. I’m a Guyanese American based in Brooklyn. Before I worked
+              at a bank, I was helping my neighbors in East Flatbush decide how to
+              spend public money.
             </p>
             <p>
-              Take a line in a financial report about cutting technology costs. After
-              working in AI enablement, I want to know what the team had to put on hold
-              and who got a say in that decision.
-            </p>
-            <p>
-              Questions like these keep drawing me back to public policy, an interest
-              that goes back to my time around City Hall. Here you can explore my
-              financial case studies and the tools I’m building to evaluate AI.
+              My early exposure to grassroots organizing and local government still
+              shapes how I read a financial report. When a company announces a cost
+              cut, I’m interested in what it means for investors. I’m just as
+              interested in what changes for the employee whose hours are cut or
+              the family that depends on a service the company provides.
             </p>
           </div>
         </div>
@@ -184,9 +182,30 @@ export default function Portfolio() {
         <div className="max-w-5xl mx-auto">
           <div className="section-header portfolio-section-header">
             <h2>Experience Snapshot</h2>
-            <p>What I learned about risk and decision-making in finance, insurance, consulting, and AI.</p>
+            <p>From participatory budgeting in Brooklyn to finance, insurance, consulting and AI.</p>
           </div>
           <div className="experience-grid">
+            <article className="experience-card civic-experience" aria-labelledby="civic-title">
+              <div>
+                <p>Public policy · Brooklyn, NY</p>
+                <h3 id="civic-title">From East Flatbush to City Hall</h3>
+                <Link href="/post/career-path-not-linear-never-random">
+                  How this work led me to finance →
+                </Link>
+              </div>
+              <div>
+                <section>
+                  <p>January 2014 – March 2016</p>
+                  <h4>Student Delegate / Junior Consultant · District 45</h4>
+                  <span>I brought residents’ priorities to elected officials through participatory budgeting. I worked with city staff on proposals for public schools and NYCHA buildings, trained fellow delegates and coordinated voting volunteers.</span>
+                </section>
+                <section>
+                  <p>January 2014 – June 2016</p>
+                  <h4>Youth Ambassador · East Flatbush Village Inc.</h4>
+                  <span>I worked with students and families through youth advocacy, mentoring, community service and local efforts to prevent violence.</span>
+                </section>
+              </div>
+            </article>
             {experienceHighlights.map((item) => (
               <article key={item.title} className="experience-card">
                 <p>{item.subtitle}</p>

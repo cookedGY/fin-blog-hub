@@ -2581,6 +2581,38 @@
   line-height: 1.55;
 }
 
+.civic-experience {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.4rem, 4vw, 2.25rem);
+  background: linear-gradient(120deg, #ffe5eeed, #fff8fbf5 55%);
+}
+
+@media (min-width: 800px) {
+  .civic-experience { grid-template-columns: 1fr 2fr; }
+}
+
+.civic-experience h3 {
+  font-size: 2.1rem;
+  text-wrap: balance;
+}
+
+.civic-experience h4 { font-weight: 600; margin-bottom: .35rem; }
+.civic-experience section + section {
+  margin-top: 1.2rem;
+  border-top: 1px solid #bc758d66;
+  padding-top: 1.2rem;
+}
+
+.civic-experience a {
+  display: inline-block;
+  margin-top: .6rem;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .portfolio-header-actions {
   display: flex;
   flex-shrink: 0;

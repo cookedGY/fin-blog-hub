@@ -94,7 +94,7 @@ export default function Home() {
         <div>
           <p className="learning-kicker">Sankofa · Public policy</p>
           <h2 id="sankofa-title">A question I brought back from City Hall</h2>
-          <p>Sankofa is an Akan idea often translated as “go back and get it.” For me, it’s a question I first asked around City Hall and found myself asking again while working in AI. When a decision changes someone’s day-to-day life, how early do they get a say?</p>
+          <p>Sankofa is an Akan idea often translated as “go back and get it.” For me, it brings me back to East Flatbush, where I got my start in grassroots organizing. As a student delegate in participatory budgeting, I helped residents bring their priorities to elected officials. Years later, working in AI, I found myself asking the same question. How early do the people affected by a decision get a say?</p>
           <Link className="btn btn-primary mt-5" href="/sankofa">Explore the Sankofa collection →</Link>
           <nav aria-label="Read my policy essays">
             <Link href="/post/safety-nets-middle-class">Why I argued for safety nets →</Link>
@@ -469,7 +469,7 @@ export default function Home() {
               I’m Dekena Wade, a Guyanese American based in Brooklyn. I studied finance, worked in insurance and AI, and keep finding my way back to public policy.
             </p>
             <p className="about-body">
-              On DeCodes Life, I write about the decisions behind the numbers. Who gets heard when a company adopts a new tool? Who keeps it running? And what changes for the people who depend on it?
+              I worked on a neighborhood budget before I ever worked at a bank. That’s part of why I write for people who may never own a share of a company but still depend on it for a paycheck or a service.
             </p>
             <Link href="/portfolio" className="btn btn-primary about-cta">See About Me & Portfolio</Link>
           </div>
