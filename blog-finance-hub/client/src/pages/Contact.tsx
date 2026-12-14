@@ -20,14 +20,13 @@ export default function Contact() {
       setErrorMessage("");
       setFormData({ name: "", email: "", subject: "", message: "" });
     },
-    onError: (error) => {
-      setErrorMessage(
-        error.message.includes("credentials")
-          ? "Email service is not configured yet. Please email me directly at dekena.wade@gmail.com."
-          : "Something went wrong sending your message. Please try again or email me directly."
-      );
+    onError: () => {
+      setErrorMessage("Delivery couldn’t be confirmed. Your draft is still here.");
     },
   });
+
+  const draft = `${formData.message}\r\n\r\n${formData.name}\r\n${formData.email}`;
+  const emailLink = `mailto:dekena.wade@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(draft)}`;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -101,6 +100,12 @@ export default function Contact() {
                     </label>
                   </fieldset>
                   {errorMessage && <p role="alert"><AlertCircle size={18} />{errorMessage}</p>}
+                  {errorMessage && sendMessage.isError && (
+                    <p>
+                      <a className="underline" href={emailLink}>Open draft in your email app</a>
+                      {" "}and press Send there, or copy your message to dekena.wade@gmail.com.
+                    </p>
+                  )}
                   <button type="submit" className="btn btn-primary" disabled={sendMessage.isPending}>
                     {sendMessage.isPending ? <><Loader2 className="animate-spin" size={18} /> Sending…</> : <>Send message <ArrowUpRight size={18} /></>}
                   </button>
