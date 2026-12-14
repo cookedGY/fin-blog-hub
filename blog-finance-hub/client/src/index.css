@@ -328,62 +328,25 @@
   }
 
   .flower-animation-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    pointer-events: none;
-  }
-
-  .flower-animation-canvas {
-    z-index: 1;
-    min-height: 620px;
-    mix-blend-mode: multiply;
-  }
-
-  .flower-animation-canvas-front {
-    z-index: 3;
-    mix-blend-mode: normal;
-    opacity: 0.72;
-  }
-
-  .flower-animation-canvas-back {
-    z-index: 1;
-  }
-
-  .flower-animation-canvas-site {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
-    min-height: 100vh;
-  }
-
-  /* Keep both flower layers outside the 1120px article reading area.
-     With no outer margins, the mask hides them entirely. Leaving an
-     article removes the mask immediately, without an inactivity timer. */
-  body:has(.editorial-main) .flower-animation-canvas-site {
-    --flower-reading-edge: max(0px, calc((100% - 1120px) / 2));
-    mask-image: linear-gradient(to right,
-      #000 var(--flower-reading-edge),
-      transparent var(--flower-reading-edge),
-      transparent calc(100% - var(--flower-reading-edge)),
-      #000 calc(100% - var(--flower-reading-edge)));
-    -webkit-mask-image: linear-gradient(to right,
-      #000 var(--flower-reading-edge),
-      transparent var(--flower-reading-edge),
-      transparent calc(100% - var(--flower-reading-edge)),
-      #000 calc(100% - var(--flower-reading-edge)));
-  }
-
-  .flower-animation-canvas-back.flower-animation-canvas-site {
-    z-index: 1;
-    opacity: 0.48;
-  }
-
-  .flower-animation-canvas-front.flower-animation-canvas-site {
+    width: 100%;
+    height: 100%;
     z-index: 6;
-    opacity: 0.34;
-    mix-blend-mode: normal;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, black 2%, transparent 6%, transparent 94%, black 98%);
+  }
+
+  /* Let gusts cross the homepage, softening behind the central content. */
+  .flower-animation-canvas.windblown {
+    mask-image: linear-gradient(to right, black, #0007 18%, #0005 50%, #0007 82%, black);
+  }
+
+  /* Keep the full 1184px reading column and its sidebar clear. */
+  body:has(.editorial-main) .flower-animation-canvas {
+    --edge: max(0px, calc((100% - 1184px) / 2));
+    mask-image: linear-gradient(to right, black var(--edge), transparent var(--edge),
+      transparent calc(100% - var(--edge)), black calc(100% - var(--edge)));
   }
 
   .nav,
@@ -2731,9 +2694,6 @@
     display: none;
   }
 
-  .flower-animation-canvas {
-    display: none;
-  }
 
   .hero-inner,
   .hero-card,

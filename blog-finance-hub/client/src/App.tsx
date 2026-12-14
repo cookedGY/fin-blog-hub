@@ -92,8 +92,7 @@ function App() {
           <Opening />
           <Toaster />
           <BrowserRouter hook={usePageLocation}><SiteTranslation /><Router /></BrowserRouter>
-          <FlowerAnimation layer="back" scope="site" />
-          <FlowerAnimation layer="front" scope="site" />
+          <FlowerAnimation />
           <InteractiveCursor />
           <Analytics />
         </TooltipProvider>
