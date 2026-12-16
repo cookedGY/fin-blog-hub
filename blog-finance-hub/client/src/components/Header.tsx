@@ -93,7 +93,9 @@ export default function Header() {
 
           <button 
             className="nav-toggle" 
-            id="navToggle" 
+            id="navToggle"
+            aria-expanded={isNavOpen}
+            aria-controls="navLinks"
             aria-label="Toggle navigation"
             onClick={toggleNav}
           >
@@ -103,6 +105,7 @@ export default function Header() {
 
         <nav className={`nav-links ${isNavOpen ? 'nav-open' : ''}`} id="navLinks">
           <SectionLink href="/#finance" onClick={closeNav}>De's Takes</SectionLink>
+          <Link href="/archive" onClick={closeNav} aria-current={location === "/archive" ? "page" : undefined}>Archive</Link>
           <SectionLink href="/#global" onClick={closeNav}>Global De</SectionLink>
           <Link href="/portfolio" onClick={closeNav}>About Me</Link>
           <Link href="/speaking" onClick={closeNav}>Speaking</Link>

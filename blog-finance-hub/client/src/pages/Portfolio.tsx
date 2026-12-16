@@ -155,6 +155,9 @@ export default function Portfolio() {
             </div>
             <div className="portfolio-header-actions">
               <LanguagePicker />
+              <Button asChild variant="outline" size="sm">
+                <Link href="/archive">Archive</Link>
+              </Button>
               <Link href="/">
                 <Button variant="outline" size="sm" className="gap-2">
                   <Home className="w-4 h-4" />

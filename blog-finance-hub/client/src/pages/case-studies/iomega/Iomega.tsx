@@ -38,6 +38,7 @@ export default function Iomega() {
           <Link href="~/portfolio" className="text-sm underline underline-offset-4">
             Back to portfolio
           </Link>
+          <Link href="~/archive" className="ml-5 text-sm underline underline-offset-4">Archive</Link>
           <nav aria-label="Iomega analysis sections" className="flex flex-wrap gap-2">
             {sections.map(({ path, label }) => (
               <Link

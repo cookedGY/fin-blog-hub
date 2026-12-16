@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link } from "wouter";
-import { ArrowLeft, Shield, AlertTriangle, CheckCircle, Clock } from "lucide-react";
+import ProjectNav from "@/components/ProjectNav";
+import { Shield, AlertTriangle, CheckCircle, Clock } from "lucide-react";
 
 type Incident = { id: number; date: string; model: string; category: string; severity: string; title: string; description: string; impact: string; status: string; resolution: string };
 
@@ -32,9 +32,7 @@ export default function RiskTracker() {
   return (
     <div className="min-h-screen" style={{ background: "var(--bg)" }}>
       <div className="max-w-4xl mx-auto px-4 py-10">
-        <Link href="/portfolio" className="inline-flex items-center gap-2 text-sm mb-8 hover:underline" style={{ color: "var(--jade)" }}>
-          <ArrowLeft className="w-4 h-4" /> Back to Portfolio
-        </Link>
+        <ProjectNav />
         <div className="mb-8">
           <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 text-white" style={{ background: "var(--jade)" }}>AI PROJECT</span>
           <h1 className="text-3xl font-bold mb-3" style={{ fontFamily: "var(--font-serif)", color: "var(--text-main)" }}>AI Risk & Hallucination Tracker</h1>

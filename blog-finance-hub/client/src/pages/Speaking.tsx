@@ -52,6 +52,9 @@ export default function Speaking() {
             </div>
             <div className="flex flex-col items-center gap-2">
               <LanguagePicker />
+              <Button asChild variant="outline" size="sm">
+                <Link href="/archive">Archive</Link>
+              </Button>
               <Link href="/">
                 <Button variant="outline" size="sm" className="gap-2">
                   <Home className="w-4 h-4" />
