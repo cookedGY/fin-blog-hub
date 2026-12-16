@@ -15,6 +15,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import BlogPost from "./pages/BlogPost";
 import Projects from "./pages/Projects";
+import Archive from "./pages/Archive";
 import FileManager from "./pages/FileManager";
 import Portfolio from "./pages/Portfolio";
 import Speaking from "./pages/Speaking";
@@ -70,6 +71,7 @@ function Router() {
       <Route path="/portfolio" component={Portfolio} />
       <Route path="/speaking" component={Speaking} />
       <Route path="/contact" component={Contact} />
+      <Route path="/archive" component={Archive} />
       <Route path="/files" component={FileManager} />
       <Route path="/post/:slug" component={BlogPost} />
       <Route path="/projects/rag" component={RAGAssistant} />

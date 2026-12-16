@@ -321,18 +321,13 @@ export default function Home() {
                   </article>
                 </Link>
               ))}
-            {financialPosts.length > 4 && (
-              <Link href="/files" className="finance-expand-card finance-archive-card">
-                <article>
-                  <span className="finance-card-date">Archive</span>
-                  <h3>Browse the full finance writing library</h3>
-                  <div className="finance-card-reveal">
-                    <p>See the rest of the markets, AI, insurance, inflation, and finance systems essays in one organized place.</p>
-                    <span className="mini-link">Open archive →</span>
-                  </div>
-                </article>
-              </Link>
-            )}
+            <Link href="/archive" className="finance-expand-card finance-archive-card">
+              <article>
+                <span className="finance-card-date">Archive</span>
+                <h3>Browse all {sortedPosts.length} articles</h3>
+                <span className="mini-link">Open archive →</span>
+              </article>
+            </Link>
           </div>
         </div>
       </section>
